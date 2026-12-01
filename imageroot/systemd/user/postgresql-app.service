@@ -15,7 +15,7 @@ ExecStartPre=/bin/rm -f %t/postgresql-app.pid %t/postgresql-app.ctr-id
 ExecStart=/usr/bin/podman run --conmon-pidfile %t/postgresql-app.pid \
     --cidfile %t/postgresql-app.ctr-id --cgroups=no-conmon \
     --pod-id-file %t/sympa.pod-id --replace -d --name postgresql-app \
-    --volume postgres-data:/var/lib/postgresql:Z \
+    --volume postgres-data:/var/lib/postgresql:z \
     --env-file=%S/state/secrets/postgres.env \
     --env POSTGRES_USER=sympa \
     --env POSTGRES_DB=sympa \
