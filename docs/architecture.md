@@ -82,8 +82,8 @@ The rootless pod `sympa` uses slirp4netns with `allow_host_loopback`. The node l
 | `postfix-app.service` | `ghcr.io/stephdl/sympa-app` | inbound SMTP from the Mail application, relay to the smarthost |
 | `wwsympa-app.service` | `ghcr.io/stephdl/sympa-app` | nginx and the wwsympa FastCGI backend |
 
-`sympa-app` is built in this repository from Rocky Linux 9 with the EPEL packages `sympa` and
-`sympa-nginx` 6.2.80. Renovate follows the EPEL version. The three Sympa containers render their
+`sympa-app` is built in this repository from Rocky Linux with the EPEL packages `sympa` and
+`sympa-nginx`. Renovate follows the EPEL version. The three Sympa containers render their
 configuration from environment variables at each start. The `sympa-app` container creates or
 upgrades the database schema when it starts. If one Sympa daemon exits, the container stops and
 systemd restarts it.

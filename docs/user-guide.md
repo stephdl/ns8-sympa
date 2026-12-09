@@ -69,7 +69,7 @@ normal: the receivers would refuse it otherwise.
 ## Mail commands
 
 Send them to `sympa1@example.org`, one per line in the body of the message. These are the Sympa
-6.2 commands:
+commands:
 
 | Command | Does |
 | --- | --- |
@@ -132,7 +132,7 @@ the Sympa web interface has no mail address and receives no mail: ask your NS8 a
 ## List types
 
 A list starts from a type chosen at creation. The owner can change each setting later. These are
-the Sympa 6.2 types:
+the Sympa types:
 
 | Type | In short |
 | --- | --- |

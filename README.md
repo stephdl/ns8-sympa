@@ -19,7 +19,7 @@ flowchart LR
     B[Browser] -- "https://host/sympa" --> W
 ```
 
-The module runs Sympa 6.2.80 from the Rocky Linux 9 EPEL package, with PostgreSQL 18. It does
+The module runs Sympa from the EPEL package, with PostgreSQL. It does
 not receive mail from the Internet by itself. The NS8 Mail application receives the list mail
 and forwards it to the module. Sympa sends mail through the cluster smarthost.
 
