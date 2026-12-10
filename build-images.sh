@@ -22,7 +22,7 @@ repobase="${REPOBASE:-ghcr.io/stephdl}"
 reponame="sympa"
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
-corepack_version=0.36.0
+corepack_version=0.37.0
 
 #
 # Sympa application image: Sympa, Postfix and nginx from Rocky Linux + EPEL
