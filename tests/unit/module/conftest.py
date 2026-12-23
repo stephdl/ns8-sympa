@@ -22,7 +22,7 @@ import sympa_mail  # noqa: E402
 OUR_UUID = "11111111-aaaa-bbbb-cccc-000000000001"
 MODULE_VARIABLES = [
     "MODULE_ID", "MODULE_UUID", "NODE_ID", "TCP_PORTS", "INBOUND_DOMAIN", "LIST_DOMAIN",
-    "SMTP_BIND_ADDRESS", "SMTP_PORT",
+    "SMTP_BIND_ADDRESS", "SMTP_PORT", "MAIL_SERVER",
 ]
 
 
@@ -80,6 +80,8 @@ class FakeMail:
         self.module_id = module_id
         self.uuid = uuid
         self.rules = []
+        self.domains = []
+        self.user_domain = ""
         self.calls = []
         self.failing = set()
 
@@ -92,6 +94,8 @@ class FakeMail:
             return {"exit_code": 1, "output": {}}
         if action == "list-relay-rules":
             return {"exit_code": 0, "output": {"rules": copy.deepcopy(self.rules)}}
+        if action == "list-domains":
+            return {"exit_code": 0, "output": [{"domain": domain} for domain in self.domains]}
         # Like the mail module: subjects and types are compared exactly
         subject = data["rule_subject"]
         found = [r for r in self.rules if r["rule_subject"] == subject]
@@ -155,7 +159,7 @@ def cluster(sm, monkeypatch):
         if (rdb, service, transport) != (redis, "imap", "tcp"):
             pytest.fail(f"unexpected provider lookup: {service} {transport}")
         if filter == {"module_uuid": mail.uuid}:
-            return [{"module_id": mail.module_id}]
+            return [{"module_id": mail.module_id, "user_domain": mail.user_domain}]
         return []
 
     def tasks_run(agent_id, action, data):
