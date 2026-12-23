@@ -1,0 +1,24 @@
+name: "Unit tests"
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# An older push must not finish last and publish its image over the newer one
+concurrency:
+  group: unit-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-tests:
+    name: "Python ${{ matrix.python }}"
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - run: tests/unit/run.sh ${{ matrix.python }}
