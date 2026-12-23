@@ -7,6 +7,12 @@ permissions:
   packages: write
 
 jobs:
+  unit-tests:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/unit-tests.yml
+  # A failed unit test stops the build
   publish-images:
+    needs: unit-tests
     if: github.run_number > 1
     uses: NethServer/ns8-github-actions/.github/workflows/publish-branch.yml@v1
