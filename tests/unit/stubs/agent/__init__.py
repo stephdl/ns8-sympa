@@ -19,7 +19,7 @@ def _not_faked(*args, **kwargs):
 
 
 # Before __getattr__ below, which would answer for the name "tasks" and hide the submodule
-from . import tasks  # noqa: E402,F401
+from . import ldapproxy, tasks  # noqa: E402,F401
 
 
 def __getattr__(name):
