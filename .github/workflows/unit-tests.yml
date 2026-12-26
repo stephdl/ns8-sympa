@@ -22,3 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: tests/unit/run.sh ${{ matrix.python }}
+  ui-unit-tests:
+    name: "UI"
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: tests/unit/run.sh ui

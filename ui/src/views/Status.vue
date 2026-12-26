@@ -174,193 +174,205 @@
         </div>
       </cv-column>
     </cv-row>
-    <!-- services -->
-    <cv-row>
-      <cv-column class="page-subtitle">
-        <h4>{{ $t("status.failed_services") }}</h4>
-      </cv-column>
-    </cv-row>
-    <cv-row v-if="!loading.getStatus">
-      <cv-column v-if="!status.services.length">
-        <cv-tile light>
-          <NsEmptyState :title="$t('status.no_services')"> </NsEmptyState>
-        </cv-tile>
-      </cv-column>
-      <cv-column v-else-if="!failedServices.length">
-        <cv-tile light>
-          <NsEmptyState :title="$t('status.all_services_running')">
-            <template #pictogram>
-              <CircleCheckPictogram />
-            </template>
-          </NsEmptyState>
-        </cv-tile>
-      </cv-column>
-      <cv-column v-else>
-        <div
-          class="card-grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4"
-        >
-          <NsSystemdServiceCard
-            v-for="service in failedServices"
-            :key="service.name"
-            light
-            class="min-height-card"
-            :serviceName="service.name"
-            :active="service.active"
-            :failed="service.failed"
-            :enabled="service.enabled"
-            :icon="Cube32"
-          />
-        </div>
-      </cv-column>
-    </cv-row>
-    <cv-row v-else>
-      <cv-column :md="4" :max="4">
-        <cv-tile light>
-          <cv-skeleton-text
-            :paragraph="true"
-            :line-count="4"
-          ></cv-skeleton-text>
-        </cv-tile>
-      </cv-column>
-    </cv-row>
-    <!-- images -->
-    <cv-row>
-      <cv-column class="page-subtitle">
-        <h4>{{ $tc("status.app_images", 2) }}</h4>
-      </cv-column>
-    </cv-row>
-    <cv-row>
-      <cv-column>
-        <cv-tile light>
-          <div v-if="!loading.getStatus">
-            <NsEmptyState
-              v-if="!status.images.length"
-              :title="$t('status.no_images')"
-            >
-            </NsEmptyState>
-            <NsDataTable
-              v-else
-              :allRows="status.images"
-              :columns="i18nImagesTableColumns"
-              :rawColumns="imagesTableColumns"
-              :sortable="true"
-              :pageSizes="[5, 10, 25, 50, 100]"
-              :overflow-menu="false"
-              isSearchable
-              :searchPlaceholder="$t('status.search_images')"
-              :searchClearLabel="core.$t('common.clear_search')"
-              :noSearchResultsLabel="core.$t('common.no_search_results')"
-              :noSearchResultsDescription="
-                core.$t('common.no_search_results_description')
-              "
-              :itemsPerPageLabel="core.$t('pagination.items_per_page')"
-              :rangeOfTotalItemsLabel="
-                core.$t('pagination.range_of_total_items')
-              "
-              :ofTotalPagesLabel="core.$t('pagination.of_total_pages')"
-              :backwardText="core.$t('pagination.previous_page')"
-              :forwardText="core.$t('pagination.next_page')"
-              :pageNumberLabel="core.$t('pagination.page_number')"
-              @updatePage="imagesTablePage = $event"
-            >
-              <template slot="data">
-                <cv-data-table-row
-                  v-for="(row, rowIndex) in imagesTablePage"
-                  :key="`${rowIndex}`"
-                  :value="`${rowIndex}`"
-                >
-                  <cv-data-table-cell>
-                    <span>
-                      {{ row.name }}
-                    </span>
-                  </cv-data-table-cell>
-                  <cv-data-table-cell>
-                    <span>{{ row.size }}</span>
-                  </cv-data-table-cell>
-                  <cv-data-table-cell>
-                    <span>{{ row.created }}</span>
-                  </cv-data-table-cell>
-                </cv-data-table-row>
+    <template v-if="!error.getStatus">
+      <!-- services -->
+      <cv-row>
+        <cv-column class="page-subtitle">
+          <h4>{{ $tc("status.services", 2) }}</h4>
+        </cv-column>
+      </cv-row>
+      <cv-row v-if="!loading.getStatus && !loading.getConfiguration">
+        <cv-column v-if="!status.services.length">
+          <cv-tile light>
+            <NsEmptyState :title="$t('status.no_services')"> </NsEmptyState>
+          </cv-tile>
+        </cv-column>
+        <cv-column v-else-if="!servicesList.length && !isConfigured">
+          <cv-tile light>
+            <NsEmptyState :title="$t('status.not_configured')"> </NsEmptyState>
+          </cv-tile>
+        </cv-column>
+        <cv-column v-else-if="!servicesList.length">
+          <cv-tile light>
+            <NsEmptyState :title="$t('status.all_services_running')">
+              <template #pictogram>
+                <CircleCheckPictogram />
               </template>
-            </NsDataTable>
-          </div>
-          <cv-skeleton-text
-            v-else
-            :paragraph="true"
-            :line-count="5"
-          ></cv-skeleton-text>
-        </cv-tile>
-      </cv-column>
-    </cv-row>
-    <!-- volumes -->
-    <cv-row>
-      <cv-column class="page-subtitle">
-        <h4>{{ $tc("status.app_volumes", 2) }}</h4>
-      </cv-column>
-    </cv-row>
-    <cv-row>
-      <cv-column>
-        <cv-tile light>
-          <div v-if="!loading.getStatus">
-            <NsEmptyState
-              v-if="!status.volumes.length"
-              :title="$t('status.no_volumes')"
-            >
             </NsEmptyState>
-            <NsDataTable
-              v-else
-              :allRows="status.volumes"
-              :columns="i18nVolumesTableColumns"
-              :rawColumns="volumesTableColumns"
-              :sortable="true"
-              :pageSizes="[5, 10, 25, 50, 100]"
-              :overflow-menu="false"
-              isSearchable
-              :searchPlaceholder="$t('status.search_volumes')"
-              :searchClearLabel="core.$t('common.clear_search')"
-              :noSearchResultsLabel="core.$t('common.no_search_results')"
-              :noSearchResultsDescription="
-                core.$t('common.no_search_results_description')
-              "
-              :itemsPerPageLabel="core.$t('pagination.items_per_page')"
-              :rangeOfTotalItemsLabel="
-                core.$t('pagination.range_of_total_items')
-              "
-              :ofTotalPagesLabel="core.$t('pagination.of_total_pages')"
-              :backwardText="core.$t('pagination.previous_page')"
-              :forwardText="core.$t('pagination.next_page')"
-              :pageNumberLabel="core.$t('pagination.page_number')"
-              @updatePage="volumesTablePage = $event"
-            >
-              <template slot="data">
-                <cv-data-table-row
-                  v-for="(row, rowIndex) in volumesTablePage"
-                  :key="`${rowIndex}`"
-                  :value="`${rowIndex}`"
-                >
-                  <cv-data-table-cell>
-                    <span>
-                      {{ row.name }}
-                    </span>
-                  </cv-data-table-cell>
-                  <cv-data-table-cell>
-                    <span>{{ row.mount }}</span>
-                  </cv-data-table-cell>
-                  <cv-data-table-cell>
-                    <span>{{ row.created }}</span>
-                  </cv-data-table-cell>
-                </cv-data-table-row>
-              </template>
-            </NsDataTable>
+          </cv-tile>
+        </cv-column>
+        <cv-column v-else>
+          <div
+            class="card-grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4"
+          >
+            <NsSystemdServiceCard
+              v-for="service in servicesList"
+              :key="service.name"
+              light
+              class="min-height-card"
+              :class="{ 'hide-enabled-tag': service.name !== 'sympa' }"
+              :serviceName="service.name"
+              :active="service.active"
+              :failed="service.failed"
+              :enabled="service.enabled"
+              :icon="Cube32"
+              :failedLabel="$t('status.service_failed')"
+              :inactiveLabel="$t('status.service_inactive')"
+              :enabledLabel="$t('status.service_enabled')"
+              :disaledLabel="$t('status.service_disabled')"
+            />
           </div>
-          <cv-skeleton-text
-            v-else
-            :paragraph="true"
-            :line-count="10"
-          ></cv-skeleton-text>
-        </cv-tile>
-      </cv-column>
-    </cv-row>
+        </cv-column>
+      </cv-row>
+      <cv-row v-else>
+        <cv-column :md="4" :max="4">
+          <cv-tile light>
+            <cv-skeleton-text
+              :paragraph="true"
+              :line-count="4"
+            ></cv-skeleton-text>
+          </cv-tile>
+        </cv-column>
+      </cv-row>
+      <!-- images -->
+      <cv-row>
+        <cv-column class="page-subtitle">
+          <h4>{{ $tc("status.app_images", 2) }}</h4>
+        </cv-column>
+      </cv-row>
+      <cv-row>
+        <cv-column>
+          <cv-tile light>
+            <div v-if="!loading.getStatus">
+              <NsEmptyState
+                v-if="!status.images.length"
+                :title="$t('status.no_images')"
+              >
+              </NsEmptyState>
+              <NsDataTable
+                v-else
+                :allRows="status.images"
+                :columns="i18nImagesTableColumns"
+                :rawColumns="imagesTableColumns"
+                :sortable="true"
+                :pageSizes="[5, 10, 25, 50, 100]"
+                :overflow-menu="false"
+                isSearchable
+                :searchPlaceholder="$t('status.search_images')"
+                :searchClearLabel="core.$t('common.clear_search')"
+                :noSearchResultsLabel="core.$t('common.no_search_results')"
+                :noSearchResultsDescription="
+                  core.$t('common.no_search_results_description')
+                "
+                :itemsPerPageLabel="core.$t('pagination.items_per_page')"
+                :rangeOfTotalItemsLabel="
+                  core.$t('pagination.range_of_total_items')
+                "
+                :ofTotalPagesLabel="core.$t('pagination.of_total_pages')"
+                :backwardText="core.$t('pagination.previous_page')"
+                :forwardText="core.$t('pagination.next_page')"
+                :pageNumberLabel="core.$t('pagination.page_number')"
+                @updatePage="imagesTablePage = $event"
+              >
+                <template slot="data">
+                  <cv-data-table-row
+                    v-for="(row, rowIndex) in imagesTablePage"
+                    :key="`${rowIndex}`"
+                    :value="`${rowIndex}`"
+                  >
+                    <cv-data-table-cell>
+                      <span>
+                        {{ row.name }}
+                      </span>
+                    </cv-data-table-cell>
+                    <cv-data-table-cell>
+                      <span>{{ row.size }}</span>
+                    </cv-data-table-cell>
+                    <cv-data-table-cell>
+                      <span>{{ row.created }}</span>
+                    </cv-data-table-cell>
+                  </cv-data-table-row>
+                </template>
+              </NsDataTable>
+            </div>
+            <cv-skeleton-text
+              v-else
+              :paragraph="true"
+              :line-count="5"
+            ></cv-skeleton-text>
+          </cv-tile>
+        </cv-column>
+      </cv-row>
+      <!-- volumes -->
+      <cv-row>
+        <cv-column class="page-subtitle">
+          <h4>{{ $tc("status.app_volumes", 2) }}</h4>
+        </cv-column>
+      </cv-row>
+      <cv-row>
+        <cv-column>
+          <cv-tile light>
+            <div v-if="!loading.getStatus">
+              <NsEmptyState
+                v-if="!status.volumes.length"
+                :title="$t('status.no_volumes')"
+              >
+              </NsEmptyState>
+              <NsDataTable
+                v-else
+                :allRows="status.volumes"
+                :columns="i18nVolumesTableColumns"
+                :rawColumns="volumesTableColumns"
+                :sortable="true"
+                :pageSizes="[5, 10, 25, 50, 100]"
+                :overflow-menu="false"
+                isSearchable
+                :searchPlaceholder="$t('status.search_volumes')"
+                :searchClearLabel="core.$t('common.clear_search')"
+                :noSearchResultsLabel="core.$t('common.no_search_results')"
+                :noSearchResultsDescription="
+                  core.$t('common.no_search_results_description')
+                "
+                :itemsPerPageLabel="core.$t('pagination.items_per_page')"
+                :rangeOfTotalItemsLabel="
+                  core.$t('pagination.range_of_total_items')
+                "
+                :ofTotalPagesLabel="core.$t('pagination.of_total_pages')"
+                :backwardText="core.$t('pagination.previous_page')"
+                :forwardText="core.$t('pagination.next_page')"
+                :pageNumberLabel="core.$t('pagination.page_number')"
+                @updatePage="volumesTablePage = $event"
+              >
+                <template slot="data">
+                  <cv-data-table-row
+                    v-for="(row, rowIndex) in volumesTablePage"
+                    :key="`${rowIndex}`"
+                    :value="`${rowIndex}`"
+                  >
+                    <cv-data-table-cell>
+                      <span>
+                        {{ row.name }}
+                      </span>
+                    </cv-data-table-cell>
+                    <cv-data-table-cell>
+                      <span>{{ row.mount }}</span>
+                    </cv-data-table-cell>
+                    <cv-data-table-cell>
+                      <span>{{ row.created }}</span>
+                    </cv-data-table-cell>
+                  </cv-data-table-row>
+                </template>
+              </NsDataTable>
+            </div>
+            <cv-skeleton-text
+              v-else
+              :paragraph="true"
+              :line-count="10"
+            ></cv-skeleton-text>
+          </cv-tile>
+        </cv-column>
+      </cv-row>
+    </template>
     <RestartModuleModal
       :visible="isShownRestartModuleModal"
       :node="status.node"
@@ -380,6 +392,7 @@ import {
   PageTitleService,
 } from "@nethserver/ns8-ui-lib";
 import RestartModuleModal from "@/components/RestartModuleModal.vue";
+import { servicesToShow } from "@/servicesToShow";
 import Restart20 from "@carbon/icons-vue/es/restart/20";
 
 export default {
@@ -459,11 +472,12 @@ export default {
     i18nVolumesTableColumns() {
       return this.i18nColumns(this.volumesTableColumns);
     },
-    failedServices() {
-      if (!this.status || !this.status.services) {
-        return [];
-      }
-      return this.status.services.filter((service) => service.failed);
+    isConfigured() {
+      // Unknown configuration: better show stopped services than hide them
+      return !!this.host || !!this.error.getConfiguration;
+    },
+    servicesList() {
+      return servicesToShow(this.status.services, this.isConfigured);
     },
   },
   beforeRouteEnter(to, from, next) {
@@ -715,5 +729,10 @@ export default {
 .break-word {
   word-wrap: break-word;
   max-width: 30vw;
+}
+
+// Only sympa.service is enabled: the card has no prop to hide the last tag
+.hide-enabled-tag ::v-deep .stats .bx--tag:last-child {
+  display: none;
 }
 </style>
