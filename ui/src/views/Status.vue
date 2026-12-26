@@ -177,16 +177,21 @@
     <!-- services -->
     <cv-row>
       <cv-column class="page-subtitle">
-        <h4>{{ $t("status.failed_services") }}</h4>
+        <h4>{{ $tc("status.services", 2) }}</h4>
       </cv-column>
     </cv-row>
-    <cv-row v-if="!loading.getStatus">
-      <cv-column v-if="!status.services.length">
+    <cv-row v-if="!loading.getStatus && !loading.getConfiguration">
+      <cv-column v-if="error.getStatus || !status.services.length">
         <cv-tile light>
           <NsEmptyState :title="$t('status.no_services')"> </NsEmptyState>
         </cv-tile>
       </cv-column>
-      <cv-column v-else-if="!failedServices.length">
+      <cv-column v-else-if="!servicesList.length && !isConfigured">
+        <cv-tile light>
+          <NsEmptyState :title="$t('status.not_configured')"> </NsEmptyState>
+        </cv-tile>
+      </cv-column>
+      <cv-column v-else-if="!servicesList.length">
         <cv-tile light>
           <NsEmptyState :title="$t('status.all_services_running')">
             <template #pictogram>
@@ -200,15 +205,20 @@
           class="card-grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4"
         >
           <NsSystemdServiceCard
-            v-for="service in failedServices"
+            v-for="service in servicesList"
             :key="service.name"
             light
             class="min-height-card"
+            :class="{ 'hide-enabled-tag': service.name !== 'sympa' }"
             :serviceName="service.name"
             :active="service.active"
             :failed="service.failed"
             :enabled="service.enabled"
             :icon="Cube32"
+            :failedLabel="$t('status.service_failed')"
+            :inactiveLabel="$t('status.service_inactive')"
+            :enabledLabel="$t('status.service_enabled')"
+            :disaledLabel="$t('status.service_disabled')"
           />
         </div>
       </cv-column>
@@ -380,6 +390,7 @@ import {
   PageTitleService,
 } from "@nethserver/ns8-ui-lib";
 import RestartModuleModal from "@/components/RestartModuleModal.vue";
+import { servicesToShow } from "@/servicesToShow";
 import Restart20 from "@carbon/icons-vue/es/restart/20";
 
 export default {
@@ -459,11 +470,12 @@ export default {
     i18nVolumesTableColumns() {
       return this.i18nColumns(this.volumesTableColumns);
     },
-    failedServices() {
-      if (!this.status || !this.status.services) {
-        return [];
-      }
-      return this.status.services.filter((service) => service.failed);
+    isConfigured() {
+      // Unknown configuration: better show stopped services than hide them
+      return !!this.host || !!this.error.getConfiguration;
+    },
+    servicesList() {
+      return servicesToShow(this.status.services, this.isConfigured);
     },
   },
   beforeRouteEnter(to, from, next) {
@@ -715,5 +727,10 @@ export default {
 .break-word {
   word-wrap: break-word;
   max-width: 30vw;
+}
+
+// Only sympa.service is enabled: the card has no prop to hide the last tag
+.hide-enabled-tag ::v-deep .stats .bx--tag:last-child {
+  display: none;
 }
 </style>
