@@ -106,7 +106,7 @@
     "generic_error": "Qualcosa è andato storto",
     "401": "Autenticazione non valida",
     "403": "Operazione non autorizzata",
-    "cannot_retrieve_configuration": "Cannot retrieve configuration"
+    "cannot_retrieve_configuration": "Impossibile recuperare la configurazione"
   },
   "action": {
     "restart-module": "Riavvia il modulo",

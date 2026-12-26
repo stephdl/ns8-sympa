@@ -10,7 +10,7 @@
     "404": "Ressource nicht gefunden",
     "network_error": "Netzwerkfehler",
     "validation_error": "Fehlerhafte Prüfung",
-    "cannot_retrieve_configuration": "Cannot retrieve configuration"
+    "cannot_retrieve_configuration": "Konfiguration nicht abrufbar"
   },
   "settings": {
     "configure_instance": "{instance} konfigurieren",

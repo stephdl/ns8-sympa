@@ -10,7 +10,7 @@
     "404": "Recurso no encontrado",
     "network_error": "Fallo de red",
     "validation_error": "Fallo en la validación",
-    "cannot_retrieve_configuration": "Cannot retrieve configuration"
+    "cannot_retrieve_configuration": "No se puede recuperar la configuración"
   },
   "settings": {
     "configure_instance": "Configurar {instance}",
@@ -93,12 +93,12 @@
     "size": "Tamaño",
     "name": "Nombre",
     "no_images": "No hay imágenes",
-    "app_volumes": "Volúmen de la aplicación | Volúmenes de la aplicación",
+    "app_volumes": "Volumen de la aplicación | Volúmenes de la aplicación",
     "services": "Servicio | Servicios",
     "app_images": "Imagen de la aplicación | Imágenes de la aplicación",
     "no_services": "No hay servicios",
     "app_instance": "Instancia de la aplicación",
-    "mount": "Montar",
+    "mount": "Punto de montaje",
     "title": "Estado",
     "installation_node": "Nodo de instalación",
     "node": "Nodo",

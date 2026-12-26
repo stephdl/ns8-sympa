@@ -1,8 +1,8 @@
 {
   "common": {
     "required": "Obligatoire",
-    "work_in_progress": "Work in progress",
-    "processing": "Processing..."
+    "work_in_progress": "Travail en cours",
+    "processing": "Traitement en cours..."
   },
   "status": {
     "search_volumes": "Rechercher des volumes",
@@ -17,19 +17,19 @@
     "application": "Application",
     "all_services_running": "Tous les services fonctionnent",
     "title": "État",
-    "app_instance": "App instance",
+    "app_instance": "Instance de l'application",
     "services": "Service | Services",
-    "app_images": "App image | App images",
-    "app_volumes": "App volume | App volumes",
-    "installation_node": "Installation node",
-    "node": "Node",
-    "name": "Name",
-    "size": "Size",
-    "created": "Created",
-    "mount": "Mount",
-    "no_services": "No services",
-    "no_images": "No images",
-    "no_volumes": "No volumes",
+    "app_images": "Image de l'application | Images de l'application",
+    "app_volumes": "Volume de l'application | Volumes de l'application",
+    "installation_node": "Nœud d'installation",
+    "node": "Nœud",
+    "name": "Nom",
+    "size": "Taille",
+    "created": "Créé le",
+    "mount": "Point de montage",
+    "no_services": "Aucun service",
+    "no_images": "Aucune image",
+    "no_volumes": "Aucun volume",
     "not_configured": "Non configuré",
     "open_webapp": "Ouvrir Sympa",
     "configure": "Configurer",
@@ -37,7 +37,7 @@
   },
   "settings": {
     "title": "Paramètres",
-    "configure_instance": "Configure {instance}",
+    "configure_instance": "Configurer {instance}",
     "save": "Enregistrer",
     "enabled": "Activé",
     "disabled": "Désactivé",
@@ -99,18 +99,18 @@
     "title": "À propos"
   },
   "task": {
-    "cannot_create_task": "Cannot create task {action}"
+    "cannot_create_task": "Impossible de créer la tâche {action}"
   },
   "action": {
     "restart-module": "Redémarrer le module",
-    "get-status": "Get status",
-    "get-configuration": "Get configuration",
-    "configure-module": "Configure module",
-    "get-module-info": "Get module info",
-    "get-name": "Get name",
-    "list-backup-repositories": "List backup repositories",
-    "list-backups": "List backups",
-    "list-installed-modules": "List installed modules",
+    "get-status": "Obtenir l'état",
+    "get-configuration": "Obtenir la configuration",
+    "configure-module": "Configurer le module",
+    "get-module-info": "Obtenir les informations du module",
+    "get-name": "Obtenir le nom",
+    "list-backup-repositories": "Lister les dépôts de sauvegarde",
+    "list-backups": "Lister les sauvegardes",
+    "list-installed-modules": "Lister les modules installés",
     "list-lists": "Lister les listes",
     "create-list": "Créer une liste",
     "destroy-list": "Détruire la liste",
@@ -120,17 +120,17 @@
     "remove-address": "Retirer une adresse"
   },
   "error": {
-    "error": "Error",
-    "generic_error": "Something went wrong",
-    "validation_error": "Validation error",
-    "network_error": "Network error",
-    "network_timeout": "Network timeout",
-    "401": "Invalid authentication",
-    "403": "Operation not authorized",
-    "404": "Resource not found",
-    "cannot_retrieve_module_info": "Cannot retrieve module info",
-    "cannot_retrieve_installed_modules": "Cannot retrieve installed modules",
-    "cannot_retrieve_configuration": "Cannot retrieve configuration"
+    "error": "Erreur",
+    "generic_error": "Une erreur s'est produite",
+    "validation_error": "Erreur de validation",
+    "network_error": "Erreur réseau",
+    "network_timeout": "Délai réseau dépassé",
+    "401": "Authentification non valide",
+    "403": "Opération non autorisée",
+    "404": "Ressource introuvable",
+    "cannot_retrieve_module_info": "Impossible de récupérer les informations du module",
+    "cannot_retrieve_installed_modules": "Impossible de récupérer les modules installés",
+    "cannot_retrieve_configuration": "Impossible de récupérer la configuration"
   },
   "lists": {
     "title": "Listes",

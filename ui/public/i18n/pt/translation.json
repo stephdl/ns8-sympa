@@ -10,7 +10,7 @@
     "404": "Recurso não encontrado",
     "network_error": "Erro de rede",
     "validation_error": "Erros de validação",
-    "cannot_retrieve_configuration": "Cannot retrieve configuration"
+    "cannot_retrieve_configuration": "Não é possível recuperar a configuração"
   },
   "settings": {
     "configure_instance": "Configurar {instance}",
@@ -98,10 +98,10 @@
     "app_images": "Imagem do aplicativo | Imagens dos aplicativos",
     "no_services": "Nenhum serviço",
     "app_instance": "Instância do aplicativo",
-    "mount": "Montar",
+    "mount": "Ponto de montagem",
     "title": "Estado",
     "installation_node": "Nó de instalação",
-    "node": "Node",
+    "node": "Nó",
     "no_volumes": "Sem volumes",
     "not_configured": "Não configurado",
     "open_webapp": "Abrir o Sympa",
