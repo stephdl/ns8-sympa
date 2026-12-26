@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+#
+# State of the instance. Every reader can run it: no address and no list name in the output
+#
+
+import os
+import sys
+import json
+import agent
+import sympa_health
+import sympa_mail
+from agent.ldapproxy import Ldapproxy
+
+host = os.environ.get("TRAEFIK_HOST", "")
+list_domain = os.environ.get("LIST_DOMAIN", "")
+user_domain = os.environ.get("USER_DOMAIN", "")
+mail_server = os.environ.get("MAIL_SERVER", "")
+
+
+def has_route():
+    # Not agent.get_route: it returns {} for a failed task too, a false "no route"
+    with sympa_health.time_limit(5):
+        response = agent.tasks.run(
+            agent_id=agent.resolve_agent_id("traefik@node"),
+            action="get-route",
+            data={"instance": os.environ["MODULE_ID"]},
+            extra={"isNotificationHidden": True},
+        )
+    if response["exit_code"] != 0:
+        raise RuntimeError(f"get-route exit code {response['exit_code']}")
+    return bool(response["output"])
+
+
+def smarthost_enabled():
+    with sympa_health.time_limit(3):
+        smarthost = agent.get_smarthost_settings(agent.redis_connect(use_replica=True))
+    return bool(smarthost["enabled"] and smarthost["host"])
+
+
+def mail_module():
+    with sympa_health.time_limit(3):
+        return sympa_mail.mail_module_id(agent.redis_connect(use_replica=True), mail_server) or ""
+
+
+def user_domain_found():
+    with sympa_health.time_limit(3):
+        return user_domain in Ldapproxy().get_domains_list()
+
+
+read = sympa_health.read
+json.dump({
+    "host": host,
+    "list_domain": list_domain,
+    "user_domain": user_domain,
+    "has_route": read("the web route", has_route) if host else False,
+    "smarthost_enabled": read("the smarthost", smarthost_enabled),
+    "mail_module": read("the mail server", mail_module) if host and mail_server else "",
+    "user_domain_found": read("the user domain", user_domain_found) if host and user_domain else None,
+    "web_answers": read("the web interface", sympa_health.web_answers) if host else None,
+    "lists": read("the lists", lambda: sympa_health.list_counts(list_domain)) if host else None,
+    "queue": read("the mail queue", sympa_health.queue_counts) if host else None,
+}, fp=sys.stdout)

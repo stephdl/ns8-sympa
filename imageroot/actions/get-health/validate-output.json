@@ -1,0 +1,161 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Get sympa health",
+    "$id": "http://nethserver.org/json-schema/task/output/sympa/get-health",
+    "description": "State of a sympa instance, without addresses and list names",
+    "examples": [
+        {
+            "host": "sympa.example.org",
+            "list_domain": "example.org",
+            "user_domain": "example.org",
+            "has_route": true,
+            "smarthost_enabled": true,
+            "mail_module": "mail1",
+            "user_domain_found": true,
+            "web_answers": true,
+            "lists": {
+                "total": 2,
+                "subscriptions": 15
+            },
+            "queue": {
+                "waiting": 1,
+                "stuck": 1,
+                "stuck_reason": "4.3.2 smarthost is not configured"
+            }
+        },
+        {
+            "host": "sympa.example.org",
+            "list_domain": "example.org",
+            "user_domain": "example.org",
+            "has_route": true,
+            "smarthost_enabled": true,
+            "mail_module": "mail1",
+            "user_domain_found": true,
+            "web_answers": null,
+            "lists": null,
+            "queue": null
+        },
+        {
+            "host": "",
+            "list_domain": "",
+            "user_domain": "",
+            "has_route": false,
+            "smarthost_enabled": false,
+            "mail_module": "",
+            "user_domain_found": null,
+            "web_answers": null,
+            "lists": null,
+            "queue": null
+        }
+    ],
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "host",
+        "list_domain",
+        "user_domain",
+        "has_route",
+        "smarthost_enabled",
+        "mail_module",
+        "user_domain_found",
+        "web_answers",
+        "lists",
+        "queue"
+    ],
+    "properties": {
+        "host": {
+            "type": "string",
+            "description": "Web host name, empty when not configured"
+        },
+        "list_domain": {
+            "type": "string"
+        },
+        "user_domain": {
+            "type": "string"
+        },
+        "has_route": {
+            "type": [
+                "boolean",
+                "null"
+            ],
+            "description": "Null when it cannot be read"
+        },
+        "smarthost_enabled": {
+            "type": [
+                "boolean",
+                "null"
+            ],
+            "description": "Null when it cannot be read"
+        },
+        "mail_module": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "description": "Module ID of the mail server, empty when gone or not set, null when it cannot be read"
+        },
+        "user_domain_found": {
+            "type": [
+                "boolean",
+                "null"
+            ],
+            "description": "Null without user domain, or when it cannot be read"
+        },
+        "web_answers": {
+            "type": [
+                "boolean",
+                "null"
+            ],
+            "description": "Null when the web container does not run"
+        },
+        "lists": {
+            "type": [
+                "object",
+                "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+                "total",
+                "subscriptions"
+            ],
+            "properties": {
+                "total": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "subscriptions": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        },
+        "queue": {
+            "type": [
+                "object",
+                "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+                "waiting",
+                "stuck",
+                "stuck_reason"
+            ],
+            "properties": {
+                "waiting": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "stuck": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "stuck_reason": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            }
+        }
+    }
+}
