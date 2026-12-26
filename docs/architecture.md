@@ -145,6 +145,7 @@ runs `configure-module`.
 | `create-module` | database password and cookie secret |
 | `configure-module` | validates, sets the environment and the route, restarts the pod, waits for the SMTP greeting, sets the relay rule |
 | `get-configuration` | settings, mail servers, user domains, smarthost state, domains in use, number of lists |
+| `get-health` | read only: host, route, smarthost, mail server, user domain, web answer, list and subscription counts, mail queue. No address, no list name |
 | `list-lists` | lists, list types, Sympa addresses and list suffixes |
 | `create-list`, `destroy-list` | create a list from a template, purge a list |
 | `clone-module`, `restore-module` | copy and restore |
