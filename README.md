@@ -61,14 +61,15 @@ The web interface answers on `https://<host>/sympa`.
 
 ## Testing
 
-The unit tests of the Python code run in containers, so only podman is needed. They leave no file
-in the source tree. The CI runs the same script before it builds the image.
+The unit tests of the Python code and of the UI rules (Node test runner) run in containers, so
+only podman is needed. They leave no file in the source tree. The CI runs the same script before it
+builds the image.
 
 ```sh
 tests/unit/run.sh
 ```
 
-Pass a version, `3.11` or `3.13`, to run one only.
+Pass a Python version, `3.11` or `3.13`, or `ui` for the Node test, to run one only.
 
 The Robot Framework tests in [tests/](tests/) install an OpenLDAP user domain and a Mail
 application, then configure Sympa, create a list and subscribe to it by mail. They check list

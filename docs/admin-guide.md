@@ -26,7 +26,7 @@ archives.
 
 ## Pages of the module
 
-**Status** shows the services, the images and the volumes.
+**Status** lists the failed or stopped services, and shows the images and the volumes.
 
 **Settings** holds the host name, Let's Encrypt, the mail server, the list domain, the
 listmasters, the user domain and the language. It warns when the smarthost or the Mail

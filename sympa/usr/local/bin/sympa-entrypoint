@@ -159,11 +159,17 @@ sympa)
         "/usr/sbin/${daemon}.pl" --foreground &
         pids+=($!)
     done
-    trap 'kill "${pids[@]}" 2>/dev/null' TERM INT
+    stopping=
+    trap 'stopping=1; kill "${pids[@]}" 2>/dev/null || :' TERM INT
     # Stop the container when one daemon exits, so systemd restarts all of them
-    wait -n "${pids[@]}"
-    rc=$?
+    rc=0
+    wait -n "${pids[@]}" || rc=$?
     kill "${pids[@]}" 2>/dev/null || :
+    # A stuck daemon must not block the restart; 30 s is the "podman stop -t" of the unit
+    (sleep 30; kill -KILL "${pids[@]}" 2>/dev/null) &
+    # The kernel kills the daemons when this script ends, so let them finish first
+    wait "${pids[@]}" || :
+    [[ -z "${stopping}" ]] || rc=0
     exit "${rc}"
     ;;
 postfix)

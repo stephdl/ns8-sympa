@@ -10,7 +10,7 @@
     "404": "Ressource nicht gefunden",
     "network_error": "Netzwerkfehler",
     "validation_error": "Fehlerhafte Prüfung",
-    "cannot_retrieve_configuration": "Cannot retrieve configuration"
+    "cannot_retrieve_configuration": "Konfiguration nicht abrufbar"
   },
   "settings": {
     "configure_instance": "{instance} konfigurieren",
@@ -83,7 +83,10 @@
     "restart_module_warning": "Möchten Sie {name} wirklich neu starten? Der Dienst ist während des Neustarts kurz nicht verfügbar.",
     "restart_application": "Anwendung neu starten",
     "go_to_node_details": "Zu den Knotendetails",
-    "failed_services": "Fehlgeschlagene Dienste",
+    "service_failed": "Fehlgeschlagen",
+    "service_inactive": "Inaktiv",
+    "service_enabled": "Aktiviert",
+    "service_disabled": "Deaktiviert",
     "application": "Anwendung",
     "all_services_running": "Alle Dienste laufen",
     "created": "erstellt",

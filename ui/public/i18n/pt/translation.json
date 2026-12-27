@@ -10,7 +10,7 @@
     "404": "Recurso não encontrado",
     "network_error": "Erro de rede",
     "validation_error": "Erros de validação",
-    "cannot_retrieve_configuration": "Cannot retrieve configuration"
+    "cannot_retrieve_configuration": "Não é possível recuperar a configuração"
   },
   "settings": {
     "configure_instance": "Configurar {instance}",
@@ -83,7 +83,10 @@
     "restart_module_warning": "Tem a certeza de que quer reiniciar {name}? O serviço ficará indisponível durante alguns instantes.",
     "restart_application": "Reiniciar a aplicação",
     "go_to_node_details": "Ver os detalhes do nó",
-    "failed_services": "Serviços com falha",
+    "service_failed": "Com falha",
+    "service_inactive": "Inativo",
+    "service_enabled": "Ativado",
+    "service_disabled": "Desativado",
     "application": "Aplicação",
     "all_services_running": "Todos os serviços estão a funcionar",
     "created": "Criado",
@@ -95,10 +98,10 @@
     "app_images": "Imagem do aplicativo | Imagens dos aplicativos",
     "no_services": "Nenhum serviço",
     "app_instance": "Instância do aplicativo",
-    "mount": "Montar",
+    "mount": "Ponto de montagem",
     "title": "Estado",
     "installation_node": "Nó de instalação",
-    "node": "Node",
+    "node": "Nó",
     "no_volumes": "Sem volumes",
     "not_configured": "Não configurado",
     "open_webapp": "Abrir o Sympa",
