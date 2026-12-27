@@ -109,9 +109,12 @@ render_postfix() {
         fi
     fi
 
+    # Nothing is delivered locally, and the image has no aliases.db
     postconf -e \
         "myhostname = ${SYMPA_HOSTNAME:-$(hostname -f)}" \
         "mydestination =" \
+        "alias_maps =" \
+        "alias_database =" \
         "inet_interfaces = all" \
         "inet_protocols = ipv4" \
         "mynetworks = 127.0.0.0/8" \
