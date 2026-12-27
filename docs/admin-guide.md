@@ -32,16 +32,18 @@ shows a warning for each problem found, then three cards: **Mailing lists**, wit
 lists and subscriptions, **Incoming mail**, which is ready or gives what is missing, and
 **Outgoing mail**, which is ready, has no smarthost, or gives the number of messages waiting.
 
-**Settings** holds the host name, Let's Encrypt, the mail server, the list domain, the
-listmasters, the user domain and the language. It warns when the smarthost or the Mail
-application is missing. Its last section, **Before removing the instance**, removes the mail
-addresses.
+**Settings** has four sections: **Web access**, with the host name and Let's Encrypt, **List
+mail**, with the mail server and the list domain, **Administrators and login**, with the
+listmasters and the user domain, and **General**, with the language. Each warning shows next
+to its field. One **Save settings** button saves the four sections. Under the form, the section
+**Before removing the instance** removes the mail addresses.
 
 **Lists** shows the lists, creates and destroys them, and manages their mail addresses.
 
 ## Settings
 
-Fill in the Settings page, or run `configure-module`:
+The Settings page has four sections and one **Save settings** button. Fill it in, or run
+`configure-module`:
 
 ```sh
 api-cli run module/sympa1/configure-module --data - <<EOF
@@ -86,7 +88,9 @@ mail in its queue and retries.
 
 | Error | Means |
 | --- | --- |
+| `host_format`, `host_pattern` | `host` is not a full host name, for example it has no dot |
 | `domain_already_used_in_traefik` | another application uses `host` |
+| `newcert_acme_error` | Let's Encrypt cannot give a certificate for `host` |
 | `mail_server_not_found` | no Mail application with this UUID |
 | `list_domain_not_in_mail_server` | the Mail application has no such domain |
 | `list_domain_is_mail_internal_domain` | the domain is the internal LDAP domain of the mail server, or under it |
@@ -151,7 +155,9 @@ run `add-address` and `remove-address` on the mail server.
 - Addresses that forward to the instance but match no list are shown with a **Remove unused
   addresses** button. This happens when a list is closed in the Sympa web interface.
 - When the mail server or the list domain changes in Settings, the page moves the Sympa
-  addresses after saving. This is possible only before the first list.
+  addresses after saving. This is possible only before the first list. If the move fails, the
+  **List mail** section shows **Mail addresses not moved**. Create the missing addresses from
+  the Lists page.
 
 The page removes only the addresses that forward to this instance.
 
@@ -236,7 +242,8 @@ source. Let's Encrypt is turned off, because the new node may not answer on port
 A copy, made by a clone or by a restore next to the original instance, keeps the host name and
 the list domain of the original. It works only once the original is gone:
 
-1. In the original instance, open Settings and click **Remove all mail addresses**.
+1. In the original instance, open Settings. At the bottom of the page, after the Save bar,
+   click **Remove all mail addresses**.
 2. Remove the original instance.
 3. In the copy, open Settings and save.
 4. In the copy, open the Lists page and create the missing addresses.
@@ -247,8 +254,8 @@ the list domain of the original. It works only once the original is gone:
 > Removing the module does not remove its addresses from the Mail application. Remove them
 > first, or you must remove them by hand.
 
-1. Open Settings of the instance, section **Before removing the instance**, and click **Remove
-   all mail addresses**.
+1. Open Settings of the instance. At the bottom of the page, after the Save bar, find the
+   section **Before removing the instance** and click **Remove all mail addresses**.
 2. Remove the module:
 
 ```sh
