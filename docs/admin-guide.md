@@ -28,9 +28,9 @@ archives.
 
 **Status** shows the health of Sympa, lists the failed or stopped services, and shows the
 images and the volumes. The **Sympa health** section appears after the first configuration. It
-shows a warning for each problem found, then two cards: **Mailing lists**, with the number of
-lists and subscriptions, and **Outgoing mail**, which is ready, has no smarthost, or gives the
-number of messages waiting.
+shows a warning for each problem found, then three cards: **Mailing lists**, with the number of
+lists and subscriptions, **Incoming mail**, which is ready or gives what is missing, and
+**Outgoing mail**, which is ready, has no smarthost, or gives the number of messages waiting.
 
 **Settings** holds the host name, Let's Encrypt, the mail server, the list domain, the
 listmasters, the user domain and the language. It warns when the smarthost or the Mail
@@ -136,8 +136,8 @@ Each list, for example `mylist`, has 5 addresses:
 
 ### The Lists page manages them
 
-The module cannot create addresses in the Mail application: its `mailadm` role does not allow
-it. The Lists page does it with the token of the logged administrator, who needs the right to
+The module can read the addresses of the Mail application, but it cannot create or remove them:
+its `mailadm` role does not allow it. The Lists page does it with the token of the logged administrator, who needs the right to
 run `add-address` and `remove-address` on the mail server.
 
 - When the Sympa addresses are missing, a banner shows them with a **Create Sympa addresses**
@@ -271,8 +271,13 @@ Start with the Status page. Its **Sympa health** section warns about these probl
 | The web interface does not answer | Check the logs, then restart the application. |
 | The mail server no longer exists | Restore the Mail application, or choose another mail server if the instance has no list. |
 | Smarthost not configured | Configure the smarthost of the cluster. |
+| List mail does not reach Sympa | The relay rule of the instance is missing, disabled or points elsewhere. Open Settings and save. |
+| Mail addresses are missing | Open the Lists page and create the missing addresses. |
 | The user domain no longer exists | Restore the user domain, or choose another one in Settings. |
 | Outgoing mail is stuck | Read the reason in the warning, then check the smarthost settings of the cluster. |
+
+**Incoming mail not checked** is an information: the Mail application did not give its addresses
+or its relay rules. Check that it runs, then reload the page.
 
 **Some values cannot be read** means that a service runs but does not give its data. If Sympa
 has just started, reload the page. Otherwise, check the logs.
@@ -287,7 +292,7 @@ Inside the pod, each service writes to the journal with its name as identifier, 
 `postfix-app` or `sympa-app`.
 
 A message sent to a list does not reach the subscribers. Check each step of the path, in this
-order:
+order. The Status page checks the first two.
 
 1. The addresses exist. The Lists page shows no red **Missing** tag and no **Sympa addresses are
    missing** banner. If the Mail application rejects the message, the sender gets a bounce for an

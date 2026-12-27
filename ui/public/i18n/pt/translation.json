@@ -128,7 +128,19 @@
     "not_read_title": "Não é possível ler alguns valores",
     "not_read_description": "Não lidos: {values}. Se o Sympa acabou de arrancar, recarregue a página. Caso contrário, consulte os registos.",
     "web_route": "Rota web",
-    "smarthost": "Smarthost do cluster"
+    "smarthost": "Smarthost do cluster",
+    "incoming_mail": "Correio recebido",
+    "incoming_ready": "Pronto",
+    "incoming_no_mail_server": "Sem servidor de correio",
+    "incoming_no_relay_rule": "Sem regra de reencaminhamento",
+    "incoming_addresses_missing": "Falta 1 endereço | Faltam {count} endereços",
+    "incoming_description": "Correio recebido: {mail} reencaminha {domain} para o Sympa",
+    "warning_relay_rule_title": "O correio das listas não chega ao Sympa",
+    "warning_relay_rule_description": "{mail} não tem nenhuma regra de reencaminhamento ativa para esta instância. Guarde novamente as definições para a reparar.",
+    "warning_addresses_title": "Faltam endereços de email",
+    "warning_addresses_description": "1 endereço do Sympa ou de uma lista aberta não reencaminha para esta instância em {mail}. Crie-o na página Listas. | {count} endereços do Sympa ou de listas abertas não reencaminham para esta instância em {mail}. Crie-os na página Listas.",
+    "mail_not_checked": "Correio recebido não verificado",
+    "mail_not_checked_description": "Não é possível ler os endereços e as regras de reencaminhamento de {mail}."
   },
   "about": {
     "title": "Sobre"
@@ -150,7 +162,8 @@
     "list-domains": "Listar domínios",
     "add-address": "Adicionar endereço",
     "remove-address": "Remover endereço",
-    "get-health": "Obter o estado de funcionamento"
+    "get-health": "Obter o estado de funcionamento",
+    "get-mail-link": "Verificar o correio recebido"
   },
   "task": {
     "cannot_create_task": "Não é possível criar a tarefa {action}"

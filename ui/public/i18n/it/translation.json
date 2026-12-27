@@ -56,7 +56,19 @@
     "not_read_title": "Impossibile leggere alcuni valori",
     "not_read_description": "Non letti: {values}. Se Sympa è appena stato avviato, ricarica la pagina. Altrimenti controlla i log.",
     "web_route": "Route web",
-    "smarthost": "Smarthost del cluster"
+    "smarthost": "Smarthost del cluster",
+    "incoming_mail": "Posta in arrivo",
+    "incoming_ready": "Pronta",
+    "incoming_no_mail_server": "Nessun server di posta",
+    "incoming_no_relay_rule": "Nessuna regola di inoltro",
+    "incoming_addresses_missing": "1 indirizzo mancante | {count} indirizzi mancanti",
+    "incoming_description": "Posta in arrivo: {mail} inoltra {domain} a Sympa",
+    "warning_relay_rule_title": "La posta delle liste non arriva a Sympa",
+    "warning_relay_rule_description": "{mail} non ha una regola di inoltro attiva per questa istanza. Salva di nuovo le impostazioni per ripararla.",
+    "warning_addresses_title": "Mancano indirizzi email",
+    "warning_addresses_description": "1 indirizzo di Sympa o di una lista aperta non inoltra a questa istanza in {mail}. Crealo nella pagina Liste. | {count} indirizzi di Sympa o di liste aperte non inoltrano a questa istanza in {mail}. Creali nella pagina Liste.",
+    "mail_not_checked": "Posta in arrivo non controllata",
+    "mail_not_checked_description": "Impossibile leggere gli indirizzi e le regole di inoltro di {mail}."
   },
   "settings": {
     "save": "Salva",
@@ -147,7 +159,8 @@
     "list-domains": "Elenca domini",
     "add-address": "Aggiungi indirizzo",
     "remove-address": "Rimuovi indirizzo",
-    "get-health": "Ottieni stato di salute"
+    "get-health": "Ottieni stato di salute",
+    "get-mail-link": "Controlla la posta in arrivo"
   },
   "task": {
     "cannot_create_task": "Impossibile eseguire task {action}"

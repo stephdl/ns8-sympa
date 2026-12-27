@@ -56,7 +56,19 @@
     "not_read_title": "Certaines valeurs ne peuvent pas être lues",
     "not_read_description": "Non lu : {values}. Si Sympa vient de démarrer, rechargez la page. Sinon, consultez les journaux.",
     "web_route": "Route web",
-    "smarthost": "Smarthost du cluster"
+    "smarthost": "Smarthost du cluster",
+    "incoming_mail": "Courrier entrant",
+    "incoming_ready": "Prêt",
+    "incoming_no_mail_server": "Aucun serveur de messagerie",
+    "incoming_no_relay_rule": "Aucune règle de relais",
+    "incoming_addresses_missing": "1 adresse manquante | {count} adresses manquantes",
+    "incoming_description": "Courrier entrant : {mail} transfère {domain} à Sympa",
+    "warning_relay_rule_title": "Le courrier des listes n'arrive pas à Sympa",
+    "warning_relay_rule_description": "{mail} n'a aucune règle de relais active pour cette instance. Enregistrez à nouveau les réglages pour la réparer.",
+    "warning_addresses_title": "Des adresses email manquent",
+    "warning_addresses_description": "1 adresse de Sympa ou d'une liste ouverte ne transfère pas vers cette instance dans {mail}. Créez-la sur la page Listes. | {count} adresses de Sympa ou de listes ouvertes ne transfèrent pas vers cette instance dans {mail}. Créez-les sur la page Listes.",
+    "mail_not_checked": "Courrier entrant non vérifié",
+    "mail_not_checked_description": "Les adresses et les règles de relais de {mail} ne peuvent pas être lues."
   },
   "settings": {
     "title": "Paramètres",
@@ -141,7 +153,8 @@
     "list-domains": "Lister les domaines",
     "add-address": "Ajouter une adresse",
     "remove-address": "Retirer une adresse",
-    "get-health": "Obtenir l'état de santé"
+    "get-health": "Obtenir l'état de santé",
+    "get-mail-link": "Vérifier le courrier entrant"
   },
   "error": {
     "error": "Erreur",

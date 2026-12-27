@@ -186,6 +186,16 @@
           />
         </cv-column>
       </cv-row>
+      <cv-row v-if="error.getMailLink">
+        <cv-column>
+          <NsInlineNotification
+            kind="error"
+            :title="$t('action.get-mail-link')"
+            :description="error.getMailLink"
+            :showCloseButton="false"
+          />
+        </cv-column>
+      </cv-row>
       <cv-row v-if="unreadList.length">
         <cv-column>
           <NsInlineNotification
@@ -216,6 +226,20 @@
           />
         </cv-column>
       </cv-row>
+      <cv-row v-if="notChecked">
+        <cv-column>
+          <NsInlineNotification
+            kind="info"
+            :title="$t('status.mail_not_checked')"
+            :description="
+              $t('status.mail_not_checked_description', {
+                mail: mailLink.mail_module,
+              })
+            "
+            :showCloseButton="false"
+          />
+        </cv-column>
+      </cv-row>
       <cv-row>
         <cv-column>
           <div
@@ -235,6 +259,29 @@
                   <div v-if="lists" class="card-row subscriptions">
                     {{ $tc("status.subscriptions", lists.subscriptions) }}
                   </div>
+                  <div class="card-row">
+                    <NsButton
+                      kind="ghost"
+                      :icon="ArrowRight20"
+                      @click="goToAppPage(instanceName, 'lists')"
+                    >
+                      {{ $t("settings.go_to_lists") }}
+                    </NsButton>
+                  </div>
+                </div>
+              </template>
+            </NsInfoCard>
+            <!-- incoming mail -->
+            <NsInfoCard
+              light
+              :title="incomingTitle"
+              :description="incomingDescription"
+              :icon="Email32"
+              :loading="loading.getMailLink"
+              class="min-height-card"
+            >
+              <template slot="content">
+                <div class="card-rows">
                   <div class="card-row">
                     <NsButton
                       kind="ghost"
@@ -496,7 +543,9 @@ import RestartModuleModal from "@/components/RestartModuleModal.vue";
 import { servicesToShow } from "@/servicesToShow";
 import {
   healthWarnings,
+  incomingCard,
   isConfigured,
+  mailNotChecked,
   outgoingCard,
   unreadValues,
 } from "@/health";
@@ -504,6 +553,7 @@ import moduleTask from "@/mixins/moduleTask";
 import Restart20 from "@carbon/icons-vue/es/restart/20";
 import List32 from "@carbon/icons-vue/es/list/32";
 import Send32 from "@carbon/icons-vue/es/send/32";
+import Email32 from "@carbon/icons-vue/es/email/32";
 
 // Names of the values get-health could not read
 const UNREAD_LABELS = {
@@ -539,6 +589,7 @@ export default {
       isRedirectChecked: false,
       redirectTimeout: 0,
       health: null,
+      mailLink: null,
       status: {
         instance: "",
         services: [],
@@ -550,6 +601,7 @@ export default {
       Restart20,
       List32,
       Send32,
+      Email32,
       isShownRestartModuleModal: false,
       imagesTablePage: [],
       imagesTableColumns: ["name", "size", "created"],
@@ -557,12 +609,14 @@ export default {
       volumesTableColumns: ["name", "mount", "created"],
       loading: {
         getHealth: false,
+        getMailLink: false,
         getStatus: false,
         listBackupRepositories: false,
         listBackups: false,
       },
       error: {
         getHealth: "",
+        getMailLink: "",
         getStatus: "",
         listBackupRepositories: "",
         listBackups: "",
@@ -619,7 +673,7 @@ export default {
       return this.health && this.health.lists;
     },
     warnings() {
-      return healthWarnings(this.health).map((name) => ({
+      return healthWarnings(this.health, this.mailLink).map((name) => ({
         name,
         ...this.warningContent(name),
       }));
@@ -633,6 +687,40 @@ export default {
         // $tc picks the plural of "Mailing lists"
         this.$tc(UNREAD_LABELS[name], 2)
       );
+    },
+    notChecked() {
+      return mailNotChecked(this.mailLink);
+    },
+    incoming() {
+      return incomingCard(this.mailLink);
+    },
+    incomingTitle() {
+      switch (this.incoming.state) {
+        case "no_mail_server":
+          return this.$t("status.incoming_no_mail_server");
+        case "no_relay_rule":
+          return this.$t("status.incoming_no_relay_rule");
+        case "missing":
+          return this.$tc(
+            "status.incoming_addresses_missing",
+            this.incoming.missing
+          );
+        case "ready":
+          return this.$t("status.incoming_ready");
+        default:
+          return "-";
+      }
+    },
+    incomingDescription() {
+      const domain = this.health && this.health.list_domain;
+
+      if (domain && ["ready", "missing"].includes(this.incoming.state)) {
+        return this.$t("status.incoming_description", {
+          mail: this.mailLink.mail_module,
+          domain,
+        });
+      }
+      return this.$t("status.incoming_mail");
     },
     outgoing() {
       return outgoingCard(this.health);
@@ -685,6 +773,7 @@ export default {
   },
   created() {
     this.getHealth();
+    this.getMailLink();
     this.getStatus();
     this.listBackupRepositories();
   },
@@ -703,6 +792,21 @@ export default {
         this.error.getHealth = err.message;
       }
       this.loading.getHealth = false;
+    },
+    async getMailLink() {
+      this.loading.getMailLink = true;
+      this.error.getMailLink = "";
+
+      try {
+        this.mailLink = await this.moduleTask(
+          this.instanceName,
+          "get-mail-link"
+        );
+      } catch (err) {
+        console.error("get-mail-link failed", err);
+        this.error.getMailLink = err.message;
+      }
+      this.loading.getMailLink = false;
     },
     warningContent(name) {
       const settings = {
@@ -739,6 +843,25 @@ export default {
             title: this.$t("settings.smarthost_missing"),
             description: this.$t("settings.smarthost_missing_description"),
             ...smarthost,
+          };
+        case "relay_rule":
+          return {
+            title: this.$t("status.warning_relay_rule_title"),
+            description: this.$t("status.warning_relay_rule_description", {
+              mail: this.mailLink.mail_module,
+            }),
+            ...settings,
+          };
+        case "addresses":
+          return {
+            title: this.$t("status.warning_addresses_title"),
+            description: this.$tc(
+              "status.warning_addresses_description",
+              this.mailLink.missing_addresses,
+              { mail: this.mailLink.mail_module }
+            ),
+            actionLabel: this.$t("settings.go_to_lists"),
+            action: () => this.goToAppPage(this.instanceName, "lists"),
           };
         case "user_domain":
           return {

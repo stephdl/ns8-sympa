@@ -128,7 +128,19 @@
     "not_read_title": "Balio batzuk ezin dira irakurri",
     "not_read_description": "Irakurri gabe: {values}. Sympa abiarazi berri bada, kargatu orria berriro. Bestela, begiratu erregistroak.",
     "web_route": "Web-ibilbidea",
-    "smarthost": "Klusterreko smarthost-a"
+    "smarthost": "Klusterreko smarthost-a",
+    "incoming_mail": "Sarrerako posta",
+    "incoming_ready": "Prest",
+    "incoming_no_mail_server": "Posta-zerbitzaririk ez",
+    "incoming_no_relay_rule": "Birbidalketa-araurik ez",
+    "incoming_addresses_missing": "Helbide 1 falta da | {count} helbide falta dira",
+    "incoming_description": "Sarrerako posta: {mail} zerbitzariak {domain} Sympara birbidaltzen du",
+    "warning_relay_rule_title": "Zerrendetako posta ez da Sympara iristen",
+    "warning_relay_rule_description": "{mail} zerbitzariak ez du birbidalketa-arau aktiborik instantzia honentzat. Gorde ezarpenak berriro konpontzeko.",
+    "warning_addresses_title": "Helbide elektronikoak falta dira",
+    "warning_addresses_description": "Sympa-ren edo zerrenda ireki baten helbide 1ek ez du instantzia honetara birbidaltzen {mail} zerbitzarian. Sortu Zerrendak orrian. | Sympa-ren edo zerrenda irekien {count} helbidek ez dute instantzia honetara birbidaltzen {mail} zerbitzarian. Sortu Zerrendak orrian.",
+    "mail_not_checked": "Sarrerako posta egiaztatu gabe",
+    "mail_not_checked_description": "Ezin dira irakurri {mail} zerbitzariaren helbideak eta birbidalketa-arauak."
   },
   "about": {
     "title": "Honi buruz"
@@ -150,7 +162,8 @@
     "list-domains": "Zerrendatu domeinuak",
     "add-address": "Gehitu helbidea",
     "remove-address": "Kendu helbidea",
-    "get-health": "Eskuratu egoera"
+    "get-health": "Eskuratu egoera",
+    "get-mail-link": "Egiaztatu sarrerako posta"
   },
   "task": {
     "cannot_create_task": "Ezin da zeregina {action} sortu"
