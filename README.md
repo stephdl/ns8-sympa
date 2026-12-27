@@ -33,6 +33,7 @@ domain, install another instance. Two instances cannot share a domain.
 - [User guide](docs/user-guide.md): for list owners and subscribers. Subscribe, post, moderate,
   manage a list on the web, mail commands.
 - [Architecture](docs/architecture.md): mail flow, containers, data, events and actions.
+- [Sympa manual](https://www.sympa.community/manual/): the manual of the Sympa project.
 
 ## Quick start
 
