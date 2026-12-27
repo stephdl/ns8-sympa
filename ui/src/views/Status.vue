@@ -278,7 +278,7 @@
               :description="incomingDescription"
               :icon="Email32"
               :loading="loading.getMailLink"
-              class="min-height-card"
+              class="min-height-card incoming-mail"
             >
               <template slot="content">
                 <div class="card-rows">
@@ -1068,6 +1068,13 @@ export default {
 
 .subscriptions {
   text-align: center;
+}
+
+// The only long description of the cards: NsInfoCard wraps it left and tight
+.incoming-mail ::v-deep .description {
+  text-align: center;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .break-word {
