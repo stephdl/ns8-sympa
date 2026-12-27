@@ -179,16 +179,18 @@ Mail server state
 
 Sympa relay rules
     ${response} =    Run task    module/${mail_id}/list-relay-rules    {}
-    ${rules} =    Evaluate    [r for r in $response['rules'] if r['rule_subject'] == $inbound]
+    ${rules} =    Evaluate    [r for r in $response['rules'] if r['rule_subject'] == '${inbound}']
     RETURN    ${rules}
 
 Put the relay rule back
     [Arguments]    ${rule}
+    # None: the case failed before it removed the rule
+    IF    $rule is None    RETURN
     # The save under test may have failed: add the rule without it
     ${rules} =    Sympa relay rules
     IF    $rules    RETURN
     ${data} =    Evaluate
-    ...    json.dumps(dict({k: $rule[k] for k in ('rule_type', 'rule_subject', 'host', 'port', 'enabled')}, mandatory_tls=$rule['tls'], username='', password=''))
+    ...    json.dumps(dict({k: v for k, v in $rule.items() if k in ('rule_type', 'rule_subject', 'host', 'port', 'enabled')}, mandatory_tls=$rule['tls'], username='', password=''))
     ...    modules=json
     # The mail module probes our Postfix, which may still be restarting
     Wait Until Keyword Succeeds    30 times    5 seconds    Run task    module/${mail_id}/add-relay-rule    ${data}
@@ -429,8 +431,10 @@ Check if list mail reaches the subscribers
     Wait Until Keyword Succeeds    30 times    5 seconds    Mailbox has a message    ${subject}
 
 Check if sympa can be reconfigured
+    Set Test Variable    ${saved_rule}    ${NONE}
     ${rules} =    Sympa relay rules
     Should Not Be Empty    ${rules}
+    Set Test Variable    ${saved_rule}    ${rules}[0]
     Run task    module/${mail_id}/remove-relay-rule    {"rule_subject":"${inbound}"}
     Mail link is    False    0
     ${old_host} =    Set Variable    ${sympa_host}
@@ -446,7 +450,7 @@ Check if sympa can be reconfigured
     Should Contain    ${conf}    lang fr
     Should Contain    ${conf}    wwsympa_url https://${sympa_host}/sympa
     Mail link is    True    0
-    [Teardown]    Put the relay rule back    ${rules}[0]
+    [Teardown]    Put the relay rule back    ${saved_rule}
 
 Check if the list can be destroyed
     Run task    module/${module_id}/destroy-list    {"name":"${list_name}"}
