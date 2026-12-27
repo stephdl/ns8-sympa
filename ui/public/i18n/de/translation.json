@@ -9,8 +9,7 @@
     "network_timeout": "Netzwerk Timeout",
     "404": "Ressource nicht gefunden",
     "network_error": "Netzwerkfehler",
-    "validation_error": "Fehlerhafte Prüfung",
-    "cannot_retrieve_configuration": "Konfiguration nicht abrufbar"
+    "validation_error": "Fehlerhafte Prüfung"
   },
   "settings": {
     "configure_instance": "{instance} konfigurieren",
@@ -106,7 +105,30 @@
     "not_configured": "Nicht konfiguriert",
     "open_webapp": "Sympa öffnen",
     "configure": "Konfigurieren",
-    "sympa_webapp": "Sympa-Weboberfläche"
+    "sympa_webapp": "Sympa-Weboberfläche",
+    "sympa_health": "Zustand von Sympa",
+    "lists": "Mailingliste | Mailinglisten",
+    "subscriptions": "1 Abonnement | {count} Abonnements",
+    "outgoing_mail": "Ausgehende E-Mails",
+    "outgoing_ready": "Bereit",
+    "outgoing_no_smarthost": "Kein Smarthost",
+    "outgoing_waiting": "Ausgehende Nachricht wartet | Ausgehende Nachrichten warten",
+    "outgoing_waiting_count": "1 ausgehende Nachricht wartet | {count} ausgehende Nachrichten warten",
+    "outgoing_description": "Ausgehende E-Mails über den Smarthost des Clusters",
+    "go_to_settings": "Zu den Einstellungen",
+    "warning_web_title": "Die Weboberfläche antwortet nicht",
+    "warning_web_description": "Sympa läuft, aber seine Webseiten lassen sich nicht öffnen. Prüfen Sie die Protokolle und starten Sie dann die Anwendung neu.",
+    "warning_mail_server_gone_title": "Der Mailserver existiert nicht mehr",
+    "warning_mail_server_gone_description": "Sympa empfängt keine Listen-E-Mails. Stellen Sie die Mail-Anwendung wieder her oder wählen Sie einen anderen Mailserver, falls die Instanz keine Liste hat.",
+    "warning_user_domain_title": "Die Benutzerdomain existiert nicht mehr",
+    "warning_user_domain_description": "Benutzer von {domain} können sich nicht mit ihrem Passwort anmelden. Sympa-Konten funktionieren weiterhin.",
+    "warning_stuck_title": "Ausgehende E-Mails hängen fest",
+    "warning_stuck_description": "1 Nachricht wartet seit mehr als einer Stunde. | {count} Nachrichten warten seit mehr als einer Stunde.",
+    "warning_stuck_reason": "Grund: {reason}",
+    "not_read_title": "Einige Werte können nicht gelesen werden",
+    "not_read_description": "Nicht gelesen: {values}. Falls Sympa gerade gestartet wurde, laden Sie die Seite neu. Andernfalls prüfen Sie die Protokolle.",
+    "web_route": "Web-Route",
+    "smarthost": "Smarthost des Clusters"
   },
   "about": {
     "title": "Über"
@@ -127,7 +149,8 @@
     "list-addresses": "Adressen anzeigen",
     "list-domains": "Domains anzeigen",
     "add-address": "Adresse hinzufügen",
-    "remove-address": "Adresse entfernen"
+    "remove-address": "Adresse entfernen",
+    "get-health": "Zustand abrufen"
   },
   "task": {
     "cannot_create_task": "{action} kann nicht erstellt werden"

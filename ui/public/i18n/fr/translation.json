@@ -33,7 +33,30 @@
     "not_configured": "Non configuré",
     "open_webapp": "Ouvrir Sympa",
     "configure": "Configurer",
-    "sympa_webapp": "Interface web Sympa"
+    "sympa_webapp": "Interface web Sympa",
+    "sympa_health": "Santé de Sympa",
+    "lists": "Liste de diffusion | Listes de diffusion",
+    "subscriptions": "1 abonnement | {count} abonnements",
+    "outgoing_mail": "Courrier sortant",
+    "outgoing_ready": "Prêt",
+    "outgoing_no_smarthost": "Aucun smarthost",
+    "outgoing_waiting": "Message sortant en attente | Messages sortants en attente",
+    "outgoing_waiting_count": "1 message sortant en attente | {count} messages sortants en attente",
+    "outgoing_description": "Courrier sortant via le smarthost du cluster",
+    "go_to_settings": "Aller aux réglages",
+    "warning_web_title": "L'interface web ne répond pas",
+    "warning_web_description": "Sympa fonctionne, mais ses pages web ne s'ouvrent pas. Consultez les journaux, puis redémarrez l'application.",
+    "warning_mail_server_gone_title": "Le serveur de messagerie n'existe plus",
+    "warning_mail_server_gone_description": "Sympa ne reçoit plus le courrier des listes. Restaurez l'application Mail, ou choisissez un autre serveur de messagerie si l'instance n'a aucune liste.",
+    "warning_user_domain_title": "Le domaine utilisateur n'existe plus",
+    "warning_user_domain_description": "Les utilisateurs de {domain} ne peuvent pas se connecter avec leur mot de passe. Les comptes Sympa fonctionnent toujours.",
+    "warning_stuck_title": "Le courrier sortant est bloqué",
+    "warning_stuck_description": "1 message attend depuis plus d'une heure. | {count} messages attendent depuis plus d'une heure.",
+    "warning_stuck_reason": "Raison : {reason}",
+    "not_read_title": "Certaines valeurs ne peuvent pas être lues",
+    "not_read_description": "Non lu : {values}. Si Sympa vient de démarrer, rechargez la page. Sinon, consultez les journaux.",
+    "web_route": "Route web",
+    "smarthost": "Smarthost du cluster"
   },
   "settings": {
     "title": "Paramètres",
@@ -117,7 +140,8 @@
     "list-addresses": "Lister les adresses",
     "list-domains": "Lister les domaines",
     "add-address": "Ajouter une adresse",
-    "remove-address": "Retirer une adresse"
+    "remove-address": "Retirer une adresse",
+    "get-health": "Obtenir l'état de santé"
   },
   "error": {
     "error": "Erreur",
@@ -129,8 +153,7 @@
     "403": "Opération non autorisée",
     "404": "Ressource introuvable",
     "cannot_retrieve_module_info": "Impossible de récupérer les informations du module",
-    "cannot_retrieve_installed_modules": "Impossible de récupérer les modules installés",
-    "cannot_retrieve_configuration": "Impossible de récupérer la configuration"
+    "cannot_retrieve_installed_modules": "Impossible de récupérer les modules installés"
   },
   "lists": {
     "title": "Listes",

@@ -33,7 +33,30 @@
     "not_configured": "Non configurato",
     "open_webapp": "Apri Sympa",
     "configure": "Configura",
-    "sympa_webapp": "Interfaccia web Sympa"
+    "sympa_webapp": "Interfaccia web Sympa",
+    "sympa_health": "Stato di salute di Sympa",
+    "lists": "Lista di distribuzione | Liste di distribuzione",
+    "subscriptions": "1 iscrizione | {count} iscrizioni",
+    "outgoing_mail": "Posta in uscita",
+    "outgoing_ready": "Pronta",
+    "outgoing_no_smarthost": "Nessuno smarthost",
+    "outgoing_waiting": "Messaggio in uscita in attesa | Messaggi in uscita in attesa",
+    "outgoing_waiting_count": "1 messaggio in uscita in attesa | {count} messaggi in uscita in attesa",
+    "outgoing_description": "Posta in uscita tramite lo smarthost del cluster",
+    "go_to_settings": "Vai alle impostazioni",
+    "warning_web_title": "L'interfaccia web non risponde",
+    "warning_web_description": "Sympa è in esecuzione, ma le sue pagine web non si aprono. Controlla i log, poi riavvia l'applicazione.",
+    "warning_mail_server_gone_title": "Il server di posta non esiste più",
+    "warning_mail_server_gone_description": "Sympa non riceve la posta delle liste. Ripristina l'applicazione Mail, oppure scegli un altro server di posta se l'istanza non ha liste.",
+    "warning_user_domain_title": "Il dominio utente non esiste più",
+    "warning_user_domain_description": "Gli utenti di {domain} non possono accedere con la loro password. Gli account Sympa funzionano ancora.",
+    "warning_stuck_title": "La posta in uscita è bloccata",
+    "warning_stuck_description": "1 messaggio è in attesa da più di un'ora. | {count} messaggi sono in attesa da più di un'ora.",
+    "warning_stuck_reason": "Motivo: {reason}",
+    "not_read_title": "Impossibile leggere alcuni valori",
+    "not_read_description": "Non letti: {values}. Se Sympa è appena stato avviato, ricarica la pagina. Altrimenti controlla i log.",
+    "web_route": "Route web",
+    "smarthost": "Smarthost del cluster"
   },
   "settings": {
     "save": "Salva",
@@ -105,8 +128,7 @@
     "network_timeout": "Timeout di rete",
     "generic_error": "Qualcosa è andato storto",
     "401": "Autenticazione non valida",
-    "403": "Operazione non autorizzata",
-    "cannot_retrieve_configuration": "Impossibile recuperare la configurazione"
+    "403": "Operazione non autorizzata"
   },
   "action": {
     "restart-module": "Riavvia il modulo",
@@ -124,7 +146,8 @@
     "list-addresses": "Elenca indirizzi",
     "list-domains": "Elenca domini",
     "add-address": "Aggiungi indirizzo",
-    "remove-address": "Rimuovi indirizzo"
+    "remove-address": "Rimuovi indirizzo",
+    "get-health": "Ottieni stato di salute"
   },
   "task": {
     "cannot_create_task": "Impossibile eseguire task {action}"
