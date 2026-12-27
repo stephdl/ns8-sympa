@@ -20,8 +20,8 @@
     }
   ],
   "docs": {
-    "documentation_url": "https://www.sympa.community/manual/",
-    "bug_url": "https://github.com/NethServer/dev",
+    "documentation_url": "https://github.com/stephdl/ns8-sympa#readme",
+    "bug_url": "https://github.com/stephdl/dev/issues",
     "code_url": "https://github.com/stephdl/ns8-sympa"
   },
   "source": "ghcr.io/stephdl/sympa"
