@@ -127,6 +127,25 @@ Configuration is kept
     Should Be Equal    ${config}[mail_server]    ${mail_uuid}
     Should Be True    ${config}[has_route]
 
+Messages waiting are more than
+    [Arguments]    ${count}
+    ${health} =    Run task    module/${module_id}/get-health    {}
+    Should Be True    ${health}[queue][waiting] > ${count}
+
+Start postfix again
+    ${rc} =    Execute Command    runagent -m ${module_id} systemctl --user start postfix-app.service
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    Wait Until Keyword Succeeds    30 times    5 seconds    SMTP service answers
+
+Start sympa again
+    ${rc} =    Execute Command    runagent -m ${module_id} systemctl --user start sympa.service
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    Wait Until Keyword Succeeds    30 times    5 seconds    Services are active
+    Wait Until Keyword Succeeds    30 times    5 seconds    Web interface answers
+    Wait Until Keyword Succeeds    30 times    5 seconds    SMTP service answers
+
 *** Test Cases ***
 Check if sympa is installed correctly
     # The update scenario starts from the release published in the stephdl forge,
@@ -213,6 +232,49 @@ Check if the list and its subscriber survive the update
 Check if mail still reaches sympa after the update
     Subscribe by mail    second@example.com
     Wait Until Keyword Succeeds    30 times    5 seconds    List has subscribers    2
+
+Check if get-health reports a running sympa
+    ${out} =    Run task    module/${module_id}/get-health    {}    decode_json=${FALSE}
+    Should Not Contain    ${out}    @
+    Should Not Contain    ${out}    ${list_name}
+    ${health} =    Evaluate    json.loads($out)    modules=json
+    Should Be True    ${health}[web_answers]
+    Should Be Equal As Integers    ${health}[lists][total]    1
+    Should Be Equal As Integers    ${health}[lists][subscriptions]    2
+    Should Not Be Equal    ${health}[queue]    ${NONE}
+
+Check if a message without smarthost waits in the queue
+    ${smarthost} =    Run task    cluster/get-smarthost    {}
+    Skip If    $smarthost['enabled']    the cluster has a smarthost
+    ${health} =    Run task    module/${module_id}/get-health    {}
+    ${out}  ${err}  ${rc} =    Execute Command
+    ...    /tmp/sympa-send-mail.sh ${list_name}@${list_domain} first@example.com "Robot waiting post"
+    ...    return_rc=True  return_stderr=True
+    Should Be Equal As Integers    ${rc}  0    ${err}
+    Wait Until Keyword Succeeds    30 times    5 seconds
+    ...    Messages waiting are more than    ${health}[queue][waiting]
+
+Check if get-health reads the lists without postfix
+    # A plain stop would take down the whole pod
+    ${rc} =    Execute Command
+    ...    runagent -m ${module_id} systemctl --user --job-mode=ignore-dependencies stop postfix-app.service
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    ${health} =    Run task    module/${module_id}/get-health    {}
+    Should Be Equal    ${health}[queue]    ${NONE}
+    Should Be Equal As Integers    ${health}[lists][total]    1
+    [Teardown]    Start postfix again
+
+Check if get-health reports a stopped sympa
+    ${rc} =    Execute Command    runagent -m ${module_id} systemctl --user stop sympa.service
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    ${health} =    Run task    module/${module_id}/get-health    {}
+    Should Be Equal    ${health}[web_answers]    ${NONE}
+    Should Be Equal    ${health}[lists]    ${NONE}
+    Should Be Equal    ${health}[queue]    ${NONE}
+    Should Be Equal    ${health}[host]    ${sympa_host}
+    [Teardown]    Start sympa again
 
 Check if a bounce to the robot is not sent to the listmaster
     # A listmaster address that bounces would otherwise loop forever

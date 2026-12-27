@@ -19,7 +19,7 @@ def set_smtp_endpoint(rdb):
     agent.set_env("SMTP_PORT", os.environ["TCP_PORTS"].split(",")[1])
 
 
-def _mail_module_id(rdb, mail_uuid):
+def mail_module_id(rdb, mail_uuid):
     providers = agent.list_service_providers(rdb, 'imap', 'tcp', {'module_uuid': mail_uuid})
     return providers[0]['module_id'] if providers else None
 
@@ -40,7 +40,7 @@ def _find_rule(module_id, subject):
 def ensure_relay_rule(mail_uuid):
     """Create the rule, or move it to our current address and port"""
     rdb = agent.redis_connect(use_replica=True)
-    module_id = _mail_module_id(rdb, mail_uuid)
+    module_id = mail_module_id(rdb, mail_uuid)
     agent.assert_exp(module_id is not None, f"Mail server {mail_uuid} not found")
     subject = os.environ["INBOUND_DOMAIN"]
     other = inbound_domain_owner(rdb, subject)
@@ -74,7 +74,7 @@ def ensure_relay_rule(mail_uuid):
 def remove_relay_rule(mail_uuid):
     """Remove the rule only if it still points to this instance"""
     rdb = agent.redis_connect(use_replica=True)
-    module_id = _mail_module_id(rdb, mail_uuid)
+    module_id = mail_module_id(rdb, mail_uuid)
     if module_id is None:
         print(agent.SD_WARNING + f"Mail server {mail_uuid} not found, relay rule not removed", file=sys.stderr)
         return

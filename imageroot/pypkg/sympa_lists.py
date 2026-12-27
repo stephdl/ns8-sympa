@@ -23,17 +23,17 @@ LIST_TYPES = [
 ]
 
 
-def _podman(*args, stdin=None):
+def podman(*args, stdin=None):
     return subprocess.run(["podman", *args], input=stdin, capture_output=True, text=True)
 
 
 def sympa_cli(*args, stdin=None):
     """Run the sympa command as the sympa user. Returns the CompletedProcess."""
-    return _podman("exec", "-i", "sympa-app", "runuser", "-u", "sympa", "--", "sympa", *args, stdin=stdin)
+    return podman("exec", "-i", "sympa-app", "runuser", "-u", "sympa", "--", "sympa", *args, stdin=stdin)
 
 
 def psql(query):
-    proc = _podman("exec", "postgresql-app", "psql", "-U", "sympa", "-d", "sympa", "-At", "-F", "\t", "-c", query)
+    proc = podman("exec", "postgresql-app", "psql", "-U", "sympa", "-d", "sympa", "-At", "-F", "\t", "-c", query)
     if proc.returncode != 0:
         raise RuntimeError(proc.stderr.strip())
     return [line.split("\t") for line in proc.stdout.splitlines() if line]
@@ -41,7 +41,7 @@ def psql(query):
 
 def _list_subjects():
     """Subject of every list config, read with one exec: {name: subject}"""
-    proc = _podman("exec", "sympa-app", "sh", "-c",
+    proc = podman("exec", "sympa-app", "sh", "-c",
                    "grep -sH '^subject ' /var/lib/sympa/list_data/*/config")
     subjects = {}
     for line in proc.stdout.splitlines():
@@ -53,7 +53,7 @@ def _list_subjects():
 
 def count_lists():
     """Lists on the sympa-data volume, readable while the pod is stopped"""
-    proc = _podman("volume", "inspect", "sympa-data", "--format", "{{.Mountpoint}}")
+    proc = podman("volume", "inspect", "sympa-data", "--format", "{{.Mountpoint}}")
     if proc.returncode != 0:
         return 0
     path = os.path.join(proc.stdout.strip(), "list_data")
@@ -64,13 +64,18 @@ def count_lists():
         return sum(entry.is_dir() for entry in entries)
 
 
+def list_rows(domain):
+    """Lists of the robot, as [name, status, subscriber count]"""
+    # total_list is a cache Sympa fills later: count the subscribers instead
+    return psql("SELECT l.name_list, l.status_list, COUNT(s.user_subscriber) FROM list_table l "
+                "LEFT JOIN subscriber_table s ON s.list_subscriber = l.name_list AND s.robot_subscriber = l.robot_list "
+                f"WHERE l.robot_list = '{domain}' GROUP BY l.name_list, l.status_list ORDER BY l.name_list")
+
+
 def get_lists(domain):
     """Lists of the robot, with subject, status and subscribers"""
     lists = []
-    # total_list is a cache Sympa fills later: count the subscribers instead
-    rows = psql("SELECT l.name_list, l.status_list, COUNT(s.user_subscriber) FROM list_table l "
-                "LEFT JOIN subscriber_table s ON s.list_subscriber = l.name_list AND s.robot_subscriber = l.robot_list "
-                f"WHERE l.robot_list = '{domain}' GROUP BY l.name_list, l.status_list ORDER BY l.name_list")
+    rows = list_rows(domain)
     subjects = _list_subjects() if rows else {}
     for name, status, total in rows:
         lists.append({
@@ -107,15 +112,15 @@ def create_list(name, domain, subject, list_type, owners, description):
         local_path = fp.name
     remote_path = f"/tmp/create-{name}.xml"
     try:
-        proc = _podman("cp", local_path, f"sympa-app:{remote_path}")
+        proc = podman("cp", local_path, f"sympa-app:{remote_path}")
         if proc.returncode != 0:
             return False, proc.stderr.strip()
-        _podman("exec", "sympa-app", "chmod", "0644", remote_path)
+        podman("exec", "sympa-app", "chmod", "0644", remote_path)
         proc = sympa_cli("create", f"--input-file={remote_path}", domain)
         return proc.returncode == 0, (proc.stdout + proc.stderr).strip()
     finally:
         os.unlink(local_path)
-        _podman("exec", "sympa-app", "rm", "-f", remote_path)
+        podman("exec", "sympa-app", "rm", "-f", remote_path)
 
 
 def purge_list(name, domain):
