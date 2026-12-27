@@ -24,17 +24,23 @@ def mail_module_id(rdb, mail_uuid):
     return providers[0]['module_id'] if providers else None
 
 
-def _run(module_id, action, data):
-    return agent.tasks.run(f"module/{module_id}", action=action, data=data)
+def _run(module_id, action, data, **kwargs):
+    return agent.tasks.run(f"module/{module_id}", action=action, data=data, **kwargs)
+
+
+def _rule_of(rules, subject):
+    return next((rule for rule in rules if rule['rule_subject'].lower() == subject.lower()), None)
+
+
+def _rule_is_right(rule, host, port):
+    return bool(rule and rule['rule_type'] == 'recipient' and rule['host'] == host
+                and int(rule['port']) == port and rule['enabled'])
 
 
 def _find_rule(module_id, subject):
     result = _run(module_id, 'list-relay-rules', {})
     agent.assert_exp(result['exit_code'] == 0, f"list-relay-rules failed on {module_id}")
-    for rule in result['output'].get('rules', []):
-        if rule['rule_subject'].lower() == subject.lower():
-            return rule
-    return None
+    return _rule_of(result['output'].get('rules', []), subject)
 
 
 def ensure_relay_rule(mail_uuid):
@@ -49,8 +55,7 @@ def ensure_relay_rule(mail_uuid):
     port = int(os.environ["SMTP_PORT"])
 
     rule = _find_rule(module_id, subject)
-    if rule and rule['rule_type'] == 'recipient' and rule['host'] == host \
-            and int(rule['port']) == port and rule['enabled']:
+    if _rule_is_right(rule, host, port):
         return
 
     rule_data = {
@@ -89,6 +94,31 @@ def remove_relay_rule(mail_uuid):
         print(agent.SD_WARNING + f"remove-relay-rule failed on {module_id}", file=sys.stderr)
 
 
+def _read(module_id, action):
+    # Not agent.assert_exp: SystemExit would fail the whole read-only action
+    result = _run(module_id, action, {}, extra={"isNotificationHidden": True})
+    if result['exit_code'] != 0:
+        raise RuntimeError(f"{action} exit code {result['exit_code']}")
+    return result['output']
+
+
+def relay_rules(module_id):
+    return _read(module_id, 'list-relay-rules')['rules']
+
+
+def relay_rule_ok(rules):
+    rule = _rule_of(rules, os.environ["INBOUND_DOMAIN"])
+    return _rule_is_right(rule, os.environ["SMTP_BIND_ADDRESS"], int(os.environ["SMTP_PORT"]))
+
+
+def mail_addresses(module_id):
+    addresses = _read(module_id, 'list-addresses')['addresses']
+    # An unreadable database gives an empty list with exit code 0: postmaster is always there otherwise
+    if not addresses:
+        raise RuntimeError("list-addresses returned no address")
+    return addresses
+
+
 #
 # Mail addresses of Sympa. The mail module does not let us create them: the
 # UI declares them with the token of the logged admin.
@@ -112,6 +142,20 @@ def robot_local_parts():
 
 def list_local_parts(name):
     return [name + suffix for suffix in LIST_SUFFIXES]
+
+
+def missing_addresses(addresses, domain, local_parts):
+    """Number of local parts that do not forward to this instance, as forwardsTo in the UI"""
+    inbound = os.environ["INBOUND_DOMAIN"]
+    forwarding = set()
+    for address in addresses:
+        if address['atype'] != 'domain' or address['domain'].lower() != domain.lower():
+            continue
+        destinations = address['destinations']
+        if len(destinations) == 1 and destinations[0]['dtype'] == 'external' \
+                and destinations[0]['name'].lower() == f"{address['local']}@{inbound}".lower():
+            forwarding.add(address['local'].lower())
+    return len({local.lower() for local in local_parts} - forwarding)
 
 
 def _other_instances(rdb):

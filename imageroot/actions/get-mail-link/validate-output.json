@@ -1,0 +1,89 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Get sympa mail link",
+    "$id": "http://nethserver.org/json-schema/task/output/sympa/get-mail-link",
+    "description": "State of the link with the mail server, without addresses and list names",
+    "examples": [
+        {
+            "mail_module": "mail1",
+            "mail_server_read": true,
+            "relay_rule_ok": true,
+            "missing_addresses": 0
+        },
+        {
+            "mail_module": "",
+            "mail_server_read": null,
+            "relay_rule_ok": null,
+            "missing_addresses": null
+        },
+        {
+            "mail_module": null,
+            "mail_server_read": null,
+            "relay_rule_ok": null,
+            "missing_addresses": null
+        },
+        {
+            "mail_module": "mail1",
+            "mail_server_read": true,
+            "relay_rule_ok": false,
+            "missing_addresses": null
+        },
+        {
+            "mail_module": "mail1",
+            "mail_server_read": false,
+            "relay_rule_ok": null,
+            "missing_addresses": 5
+        },
+        {
+            "mail_module": "mail1",
+            "mail_server_read": false,
+            "relay_rule_ok": true,
+            "missing_addresses": null
+        },
+        {
+            "mail_module": "mail1",
+            "mail_server_read": false,
+            "relay_rule_ok": null,
+            "missing_addresses": null
+        }
+    ],
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "mail_module",
+        "mail_server_read",
+        "relay_rule_ok",
+        "missing_addresses"
+    ],
+    "properties": {
+        "mail_module": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "description": "Module ID of the mail server, empty when gone or not set, null when it cannot be read"
+        },
+        "mail_server_read": {
+            "type": [
+                "boolean",
+                "null"
+            ],
+            "description": "False when a read of the mail server failed, null when nothing was asked"
+        },
+        "relay_rule_ok": {
+            "type": [
+                "boolean",
+                "null"
+            ],
+            "description": "False when missing, disabled or pointing elsewhere, null when not read or when an empty rule list cannot be confirmed"
+        },
+        "missing_addresses": {
+            "type": [
+                "integer",
+                "null"
+            ],
+            "minimum": 0,
+            "description": "Addresses of Sympa and of the open lists that do not forward here, null when not read"
+        }
+    }
+}

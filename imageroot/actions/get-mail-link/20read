@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+#
+# State of the link with the mail server. Every reader can run it: no address and no list name in the output
+#
+
+import os
+import sys
+import json
+import agent
+import sympa_health
+import sympa_lists
+import sympa_mail
+
+list_domain = os.environ.get("LIST_DOMAIN", "")
+mail_server = os.environ.get("MAIL_SERVER", "")
+read = sympa_health.read
+
+
+def mail_module():
+    with sympa_health.time_limit(3):
+        return sympa_mail.mail_module_id(agent.redis_connect(use_replica=True), mail_server) or ""
+
+
+def open_lists():
+    with sympa_health.time_limit(10):
+        return [name for name, status, _ in sympa_lists.list_rows(list_domain) if status == "open"]
+
+
+def relay_rules():
+    with sympa_health.time_limit(8):
+        return sympa_mail.relay_rules(module_id)
+
+
+def addresses():
+    with sympa_health.time_limit(8):
+        return sympa_mail.mail_addresses(module_id)
+
+
+def missing():
+    local_parts = sympa_mail.robot_local_parts()
+    for name in lists:
+        local_parts += sympa_mail.list_local_parts(name)
+    return sympa_mail.missing_addresses(mail_entries, list_domain, local_parts)
+
+
+module_id = ""
+if os.environ.get("TRAEFIK_HOST") and list_domain and mail_server:
+    module_id = read("the mail server", mail_module)
+
+mail_server_read = relay_rule_ok = missing_addresses = None
+if module_id:
+    lists = read("the lists", open_lists)
+    # First: list-addresses can wait for LDAP
+    rules = read("the relay rule", relay_rules)
+    mail_entries = read("the mail addresses", addresses)
+    mail_server_read = rules is not None and mail_entries is not None
+    # An unreadable database also gives no rule: only readable addresses confirm it
+    if rules is not None and (rules or mail_entries is not None):
+        relay_rule_ok = read("the relay rule", lambda: sympa_mail.relay_rule_ok(rules))
+        mail_server_read = mail_server_read and relay_rule_ok is not None
+    if lists is not None and mail_entries is not None:
+        missing_addresses = read("the mail addresses", missing)
+        mail_server_read = mail_server_read and missing_addresses is not None
+
+json.dump({
+    "mail_module": module_id,
+    "mail_server_read": mail_server_read,
+    "relay_rule_ok": relay_rule_ok,
+    "missing_addresses": missing_addresses,
+}, fp=sys.stdout)

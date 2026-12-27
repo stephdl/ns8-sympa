@@ -36,7 +36,8 @@ application: `<INBOUND_DOMAIN>` goes to the module Postfix, published on the VPN
 node and the second TCP port given by the core. When the rule already exists, for example after a
 restore or a move, the module updates it with `alter-relay-rule`. When the mail server changes,
 the rule is removed from the previous one. When the instance is removed, the rule is removed only
-if it still points to this instance. The `mailadm` role allows the relay rules, not the addresses.
+if it still points to this instance. The `mailadm` role changes the relay rules and reads the
+addresses, it cannot create or remove them.
 
 ### Delivery to Sympa
 
@@ -146,6 +147,7 @@ runs `configure-module`.
 | `configure-module` | validates, sets the environment and the route, restarts the pod, waits for the SMTP greeting, sets the relay rule |
 | `get-configuration` | settings, mail servers, user domains, smarthost state, domains in use, number of lists |
 | `get-health` | read only: host, route, smarthost, mail server, user domain, web answer, list and subscription counts, mail queue. No address, no list name |
+| `get-mail-link` | read only: relay rule state and number of missing mail addresses. No address, no list name |
 | `list-lists` | lists, list types, Sympa addresses and list suffixes |
 | `create-list`, `destroy-list` | create a list from a template, purge a list |
 | `clone-module`, `restore-module` | copy and restore |

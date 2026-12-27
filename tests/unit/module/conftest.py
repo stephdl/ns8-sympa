@@ -9,6 +9,7 @@ import pathlib
 import socket
 import subprocess
 import sys
+import threading
 import urllib.request
 
 import pytest
@@ -74,7 +75,7 @@ class FakeRedis:
 
 
 class FakeMail:
-    """A mail module that keeps relay rules and answers its four actions."""
+    """A mail module that keeps relay rules and addresses, and answers its actions."""
 
     def __init__(self, module_id, uuid):
         self.module_id = module_id
@@ -84,16 +85,26 @@ class FakeMail:
         self.user_domain = ""
         self.calls = []
         self.failing = set()
+        self.addresses = []
+        self.raising = {}
+        self.blocking = set()
 
     def writes(self):
-        return [call for call in self.calls if call[0] != "list-relay-rules"]
+        return [call for call in self.calls if call[0] not in ("list-relay-rules", "list-addresses")]
 
     def run(self, action, data):
         self.calls.append((action, copy.deepcopy(data)))
+        if action in self.blocking:
+            threading.Event().wait(5)
+            pytest.fail(f"nothing stopped the blocked call: {action}")
+        if action in self.raising:
+            raise self.raising[action]
         if action in self.failing:
             return {"exit_code": 1, "output": {}}
         if action == "list-relay-rules":
             return {"exit_code": 0, "output": {"rules": copy.deepcopy(self.rules)}}
+        if action == "list-addresses":
+            return {"exit_code": 0, "output": {"addresses": copy.deepcopy(self.addresses)}}
         if action == "list-domains":
             return {"exit_code": 0, "output": [{"domain": domain} for domain in self.domains]}
         # Like the mail module: subjects and types are compared exactly
@@ -162,7 +173,7 @@ def cluster(sm, monkeypatch):
             return [{"module_id": mail.module_id, "user_domain": mail.user_domain}]
         return []
 
-    def tasks_run(agent_id, action, data):
+    def tasks_run(agent_id, action, data, extra=None):
         if agent_id != f"module/{mail.module_id}":
             pytest.fail(f"unexpected module called: {agent_id}")
         return mail.run(action, data)
