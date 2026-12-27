@@ -60,6 +60,21 @@ Bounce is dropped
     ...    journalctl _UID=$(id -u ${module_id}) --since "${since}" --no-pager -o cat | grep -c "sympa-deliver.*dropped"
     Should Be True    ${out} > 0
 
+Postfix log has no aliases error
+    ${id}  ${rc} =    Execute Command
+    ...    runagent -m ${module_id} podman inspect -f '{{.Id}}' postfix-app
+    ...    return_rc=True
+    Should Be Equal As Integers    ${rc}  0
+    Should Not Be Empty    ${id}
+    # The container ID leaves out the old release and keeps the first smtpd start
+    ${out}  ${rc} =    Execute Command
+    ...    journalctl _UID=$(id -u ${module_id}) CONTAINER_ID_FULL=${id} --no-pager -o cat
+    ...    return_rc=True
+    Should Be Equal As Integers    ${rc}  0
+    # An empty or wrong journal must not pass
+    Should Match Regexp    ${out}    postfix/smtpd\\[\\d+\\]: [0-9A-F]+: client=
+    Should Not Contain    ${out}    aliases.db
+
 Pod start time
     ${out} =    Execute Command
     ...    runagent -m ${module_id} systemctl --user show sympa.service -p ActiveEnterTimestampMonotonic --value
@@ -232,6 +247,9 @@ Check if the list and its subscriber survive the update
 Check if mail still reaches sympa after the update
     Subscribe by mail    second@example.com
     Wait Until Keyword Succeeds    30 times    5 seconds    List has subscribers    2
+
+Check if postfix does not look for an alias database
+    Postfix log has no aliases error
 
 Check if get-health reports a running sympa
     ${out} =    Run task    module/${module_id}/get-health    {}    decode_json=${FALSE}
