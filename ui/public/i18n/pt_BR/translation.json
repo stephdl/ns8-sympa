@@ -33,7 +33,30 @@
     "not_configured": "Não configurado",
     "open_webapp": "Abrir o Sympa",
     "configure": "Configurar",
-    "sympa_webapp": "Interface web do Sympa"
+    "sympa_webapp": "Interface web do Sympa",
+    "sympa_health": "Saúde do Sympa",
+    "lists": "Lista de e-mail | Listas de e-mail",
+    "subscriptions": "1 inscrição | {count} inscrições",
+    "outgoing_mail": "E-mail de saída",
+    "outgoing_ready": "Pronto",
+    "outgoing_no_smarthost": "Sem smarthost",
+    "outgoing_waiting": "Mensagem de saída aguardando | Mensagens de saída aguardando",
+    "outgoing_waiting_count": "1 mensagem de saída aguardando | {count} mensagens de saída aguardando",
+    "outgoing_description": "E-mail de saída pelo smarthost do cluster",
+    "go_to_settings": "Ir para as configurações",
+    "warning_web_title": "A interface web não responde",
+    "warning_web_description": "O Sympa está em execução, mas suas páginas web não abrem. Verifique os logs e depois reinicie o aplicativo.",
+    "warning_mail_server_gone_title": "O servidor de e-mail não existe mais",
+    "warning_mail_server_gone_description": "O Sympa não recebe os e-mails das listas. Restaure o aplicativo Mail, ou escolha outro servidor de e-mail se a instância não tiver nenhuma lista.",
+    "warning_user_domain_title": "O domínio de usuários não existe mais",
+    "warning_user_domain_description": "Os usuários de {domain} não conseguem entrar com a senha. As contas do Sympa continuam funcionando.",
+    "warning_stuck_title": "O e-mail de saída está parado",
+    "warning_stuck_description": "1 mensagem aguarda há mais de uma hora. | {count} mensagens aguardam há mais de uma hora.",
+    "warning_stuck_reason": "Motivo: {reason}",
+    "not_read_title": "Não é possível ler alguns valores",
+    "not_read_description": "Não lidos: {values}. Se o Sympa acabou de iniciar, recarregue a página. Caso contrário, verifique os logs.",
+    "web_route": "Rota web",
+    "smarthost": "Smarthost do cluster"
   },
   "error": {
     "403": "Operação não autorizada",
@@ -45,8 +68,7 @@
     "network_error": "Erro de rede",
     "validation_error": "Erro de validação",
     "cannot_retrieve_module_info": "Não é possível recuperar as informações do módulo",
-    "cannot_retrieve_installed_modules": "Não é possível recuperar os módulos instalados",
-    "cannot_retrieve_configuration": "Não é possível recuperar a configuração"
+    "cannot_retrieve_installed_modules": "Não é possível recuperar os módulos instalados"
   },
   "about": {
     "title": "Sobre"
@@ -67,7 +89,8 @@
     "list-addresses": "Listar endereços",
     "list-domains": "Listar domínios",
     "add-address": "Adicionar endereço",
-    "remove-address": "Remover endereço"
+    "remove-address": "Remover endereço",
+    "get-health": "Obter a saúde"
   },
   "task": {
     "cannot_create_task": "Não é possível criar a tarefa {action}"

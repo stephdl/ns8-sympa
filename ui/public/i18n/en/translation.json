@@ -33,7 +33,30 @@
     "not_configured": "Not configured",
     "open_webapp": "Open Sympa",
     "configure": "Configure",
-    "sympa_webapp": "Sympa web interface"
+    "sympa_webapp": "Sympa web interface",
+    "sympa_health": "Sympa health",
+    "lists": "Mailing list | Mailing lists",
+    "subscriptions": "1 subscription | {count} subscriptions",
+    "outgoing_mail": "Outgoing mail",
+    "outgoing_ready": "Ready",
+    "outgoing_no_smarthost": "No smarthost",
+    "outgoing_waiting": "Outgoing message waiting | Outgoing messages waiting",
+    "outgoing_waiting_count": "1 outgoing message waiting | {count} outgoing messages waiting",
+    "outgoing_description": "Outgoing mail through the cluster smarthost",
+    "go_to_settings": "Go to settings",
+    "warning_web_title": "The web interface does not answer",
+    "warning_web_description": "Sympa is running, but its web pages cannot be opened. Check the logs, then restart the application.",
+    "warning_mail_server_gone_title": "The mail server no longer exists",
+    "warning_mail_server_gone_description": "Sympa receives no list mail. Restore the Mail application, or choose another mail server if the instance has no list.",
+    "warning_user_domain_title": "The user domain no longer exists",
+    "warning_user_domain_description": "Users of {domain} cannot log in with their password. Sympa accounts still work.",
+    "warning_stuck_title": "Outgoing mail is stuck",
+    "warning_stuck_description": "1 message has waited for more than one hour. | {count} messages have waited for more than one hour.",
+    "warning_stuck_reason": "Reason: {reason}",
+    "not_read_title": "Some values cannot be read",
+    "not_read_description": "Not read: {values}. If Sympa has just started, reload the page. Otherwise, check the logs.",
+    "web_route": "Web route",
+    "smarthost": "Cluster smarthost"
   },
   "settings": {
     "title": "Settings",
@@ -117,7 +140,8 @@
     "list-addresses": "List addresses",
     "list-domains": "List domains",
     "add-address": "Add address",
-    "remove-address": "Remove address"
+    "remove-address": "Remove address",
+    "get-health": "Get health"
   },
   "error": {
     "error": "Error",
@@ -129,8 +153,7 @@
     "403": "Operation not authorized",
     "404": "Resource not found",
     "cannot_retrieve_module_info": "Cannot retrieve module info",
-    "cannot_retrieve_installed_modules": "Cannot retrieve installed modules",
-    "cannot_retrieve_configuration": "Cannot retrieve configuration"
+    "cannot_retrieve_installed_modules": "Cannot retrieve installed modules"
   },
   "lists": {
     "title": "Lists",

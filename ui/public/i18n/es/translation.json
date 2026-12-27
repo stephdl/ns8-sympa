@@ -9,8 +9,7 @@
     "network_timeout": "Tiempo de espera de red agotado",
     "404": "Recurso no encontrado",
     "network_error": "Fallo de red",
-    "validation_error": "Fallo en la validación",
-    "cannot_retrieve_configuration": "No se puede recuperar la configuración"
+    "validation_error": "Fallo en la validación"
   },
   "settings": {
     "configure_instance": "Configurar {instance}",
@@ -106,7 +105,30 @@
     "not_configured": "No configurado",
     "open_webapp": "Abrir Sympa",
     "configure": "Configurar",
-    "sympa_webapp": "Interfaz web de Sympa"
+    "sympa_webapp": "Interfaz web de Sympa",
+    "sympa_health": "Estado de salud de Sympa",
+    "lists": "Lista de correo | Listas de correo",
+    "subscriptions": "1 suscripción | {count} suscripciones",
+    "outgoing_mail": "Correo saliente",
+    "outgoing_ready": "Listo",
+    "outgoing_no_smarthost": "Sin smarthost",
+    "outgoing_waiting": "Mensaje saliente en espera | Mensajes salientes en espera",
+    "outgoing_waiting_count": "1 mensaje saliente en espera | {count} mensajes salientes en espera",
+    "outgoing_description": "Correo saliente a través del smarthost del clúster",
+    "go_to_settings": "Ir a la configuración",
+    "warning_web_title": "La interfaz web no responde",
+    "warning_web_description": "Sympa está en ejecución, pero sus páginas web no se pueden abrir. Revise los registros y después reinicie la aplicación.",
+    "warning_mail_server_gone_title": "El servidor de correo ya no existe",
+    "warning_mail_server_gone_description": "Sympa no recibe correo de las listas. Restaure la aplicación Mail, o elija otro servidor de correo si la instancia no tiene ninguna lista.",
+    "warning_user_domain_title": "El dominio de usuarios ya no existe",
+    "warning_user_domain_description": "Los usuarios de {domain} no pueden iniciar sesión con su contraseña. Las cuentas de Sympa siguen funcionando.",
+    "warning_stuck_title": "El correo saliente está atascado",
+    "warning_stuck_description": "1 mensaje lleva más de una hora en espera. | {count} mensajes llevan más de una hora en espera.",
+    "warning_stuck_reason": "Motivo: {reason}",
+    "not_read_title": "No se pueden leer algunos valores",
+    "not_read_description": "No leídos: {values}. Si Sympa acaba de arrancar, recargue la página. De lo contrario, revise los registros.",
+    "web_route": "Ruta web",
+    "smarthost": "Smarthost del clúster"
   },
   "about": {
     "title": "Acerca de"
@@ -127,7 +149,8 @@
     "list-addresses": "Listar direcciones",
     "list-domains": "Listar dominios",
     "add-address": "Añadir dirección",
-    "remove-address": "Quitar dirección"
+    "remove-address": "Quitar dirección",
+    "get-health": "Obtener el estado de salud"
   },
   "task": {
     "cannot_create_task": "No se puede crear la tarea {action}"

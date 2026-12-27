@@ -26,7 +26,11 @@ archives.
 
 ## Pages of the module
 
-**Status** lists the failed or stopped services, and shows the images and the volumes.
+**Status** shows the health of Sympa, lists the failed or stopped services, and shows the
+images and the volumes. The **Sympa health** section appears after the first configuration. It
+shows a warning for each problem found, then two cards: **Mailing lists**, with the number of
+lists and subscriptions, and **Outgoing mail**, which is ready, has no smarthost, or gives the
+number of messages waiting.
 
 **Settings** holds the host name, Let's Encrypt, the mail server, the list domain, the
 listmasters, the user domain and the language. It warns when the smarthost or the Mail
@@ -259,7 +263,21 @@ and the 5 addresses of each list.
 
 ## Troubleshooting
 
-Read the logs of the module:
+Start with the Status page. Its **Sympa health** section warns about these problems:
+
+| Warning | What to do |
+|---|---|
+| The web interface is not published | The instance was cloned or restored next to the original one. Remove the original instance, then save Settings. |
+| The web interface does not answer | Check the logs, then restart the application. |
+| The mail server no longer exists | Restore the Mail application, or choose another mail server if the instance has no list. |
+| Smarthost not configured | Configure the smarthost of the cluster. |
+| The user domain no longer exists | Restore the user domain, or choose another one in Settings. |
+| Outgoing mail is stuck | Read the reason in the warning, then check the smarthost settings of the cluster. |
+
+**Some values cannot be read** means that a service runs but does not give its data. If Sympa
+has just started, reload the page. Otherwise, check the logs.
+
+Then read the logs of the module:
 
 ```sh
 journalctl _UID=$(id -u sympa1)
@@ -288,7 +306,8 @@ order:
    ```
 
 4. Outgoing mail is not stuck in the module queue. A full queue usually means the cluster
-   smarthost is missing or refuses the login:
+   smarthost is missing or refuses the login. The Status page gives the number of messages
+   waiting, the stuck ones and the reason. For the detail of each message:
 
    ```sh
    runagent -m sympa1 podman exec postfix-app postqueue -p

@@ -9,8 +9,7 @@
     "network_timeout": "Sarearen denbora-muga",
     "404": "Baliabidea ez da aurkitu",
     "network_error": "Sare-errorea",
-    "validation_error": "Balioztatze-errorea",
-    "cannot_retrieve_configuration": "Ezin da konfigurazioa berreskuratu"
+    "validation_error": "Balioztatze-errorea"
   },
   "settings": {
     "configure_instance": "{instance} konfiguratu",
@@ -106,7 +105,30 @@
     "not_configured": "Konfiguratu gabe",
     "open_webapp": "Ireki Sympa",
     "configure": "Konfiguratu",
-    "sympa_webapp": "Sympa web-interfazea"
+    "sympa_webapp": "Sympa web-interfazea",
+    "sympa_health": "Sympa-ren egoera",
+    "lists": "Posta-zerrenda | Posta-zerrendak",
+    "subscriptions": "Harpidetza 1 | {count} harpidetza",
+    "outgoing_mail": "Irteerako posta",
+    "outgoing_ready": "Prest",
+    "outgoing_no_smarthost": "Smarthost-ik ez",
+    "outgoing_waiting": "Irteerako mezua zain | Irteerako mezuak zain",
+    "outgoing_waiting_count": "Irteerako mezu 1 zain | Irteerako {count} mezu zain",
+    "outgoing_description": "Irteerako posta klusterreko smarthost-aren bidez",
+    "go_to_settings": "Joan ezarpenetara",
+    "warning_web_title": "Web-interfazeak ez du erantzuten",
+    "warning_web_description": "Sympa martxan dago, baina bere web-orriak ezin dira ireki. Begiratu erregistroak, eta gero berrabiarazi aplikazioa.",
+    "warning_mail_server_gone_title": "Posta-zerbitzaria jada ez da existitzen",
+    "warning_mail_server_gone_description": "Sympa-k ez du zerrendetako postarik jasotzen. Leheneratu Mail aplikazioa, edo aukeratu beste posta-zerbitzari bat instantziak zerrendarik ez badu.",
+    "warning_user_domain_title": "Erabiltzaile-domeinua jada ez da existitzen",
+    "warning_user_domain_description": "{domain} domeinuko erabiltzaileek ezin dute saioa hasi beren pasahitzarekin. Sympa kontuek funtzionatzen jarraitzen dute.",
+    "warning_stuck_title": "Irteerako posta trabatuta dago",
+    "warning_stuck_description": "Mezu 1 ordubete baino gehiago darama zain. | {count} mezu ordubete baino gehiago daramate zain.",
+    "warning_stuck_reason": "Arrazoia: {reason}",
+    "not_read_title": "Balio batzuk ezin dira irakurri",
+    "not_read_description": "Irakurri gabe: {values}. Sympa abiarazi berri bada, kargatu orria berriro. Bestela, begiratu erregistroak.",
+    "web_route": "Web-ibilbidea",
+    "smarthost": "Klusterreko smarthost-a"
   },
   "about": {
     "title": "Honi buruz"
@@ -127,7 +149,8 @@
     "list-addresses": "Zerrendatu helbideak",
     "list-domains": "Zerrendatu domeinuak",
     "add-address": "Gehitu helbidea",
-    "remove-address": "Kendu helbidea"
+    "remove-address": "Kendu helbidea",
+    "get-health": "Eskuratu egoera"
   },
   "task": {
     "cannot_create_task": "Ezin da zeregina {action} sortu"

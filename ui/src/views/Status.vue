@@ -49,30 +49,25 @@
           <NsInfoCard
             light
             :title="$t('status.sympa_webapp')"
-            :description="host ? host : $t('status.not_configured')"
+            :description="webDescription"
             :icon="Wikis32"
-            :loading="loading.getConfiguration"
-            :isErrorShown="error.getConfiguration"
-            :errorTitle="$t('error.cannot_retrieve_configuration')"
-            :errorDescription="error.getConfiguration"
+            :loading="loading.getHealth"
             class="min-height-card"
           >
             <template slot="content">
               <div class="card-rows">
                 <div class="card-row">
                   <NsButton
-                    v-if="host && isRouteConfigured"
+                    v-if="host && health.has_route !== false"
                     kind="ghost"
                     :icon="Launch20"
-                    :disabled="loading.getConfiguration"
                     @click="goToWebapp"
                   >
                     {{ $t("status.open_webapp") }}
                   </NsButton>
                   <NsButton
-                    v-else
+                    v-else-if="health"
                     kind="ghost"
-                    :disabled="loading.getConfiguration"
                     :icon="ArrowRight20"
                     @click="goToAppPage(instanceName, 'settings')"
                   >
@@ -174,6 +169,112 @@
         </div>
       </cv-column>
     </cv-row>
+    <template v-if="configured">
+      <!-- sympa health -->
+      <cv-row>
+        <cv-column class="page-subtitle">
+          <h4>{{ $t("status.sympa_health") }}</h4>
+        </cv-column>
+      </cv-row>
+      <cv-row v-if="error.getHealth">
+        <cv-column>
+          <NsInlineNotification
+            kind="error"
+            :title="$t('action.get-health')"
+            :description="error.getHealth"
+            :showCloseButton="false"
+          />
+        </cv-column>
+      </cv-row>
+      <cv-row v-if="unreadList.length">
+        <cv-column>
+          <NsInlineNotification
+            kind="error"
+            :title="$t('status.not_read_title')"
+            :description="
+              $t('status.not_read_description', {
+                values: unreadList.join(', '),
+              })
+            "
+            :actionLabel="core.$t('system_logs.card_button_label')"
+            @action="goToLogs"
+            :showCloseButton="false"
+          />
+        </cv-column>
+      </cv-row>
+      <cv-row v-if="warnings.length">
+        <cv-column>
+          <NsInlineNotification
+            v-for="warning in warnings"
+            :key="warning.name"
+            kind="warning"
+            :title="warning.title"
+            :description="warning.description"
+            :actionLabel="warning.actionLabel"
+            @action="warning.action"
+            :showCloseButton="false"
+          />
+        </cv-column>
+      </cv-row>
+      <cv-row>
+        <cv-column>
+          <div
+            class="card-grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4"
+          >
+            <!-- mailing lists -->
+            <NsInfoCard
+              light
+              :title="lists ? String(lists.total) : '-'"
+              :description="$tc('status.lists', lists ? lists.total : 2)"
+              :icon="List32"
+              :loading="loading.getHealth"
+              class="min-height-card"
+            >
+              <template slot="content">
+                <div class="card-rows">
+                  <div v-if="lists" class="card-row subscriptions">
+                    {{ $tc("status.subscriptions", lists.subscriptions) }}
+                  </div>
+                  <div class="card-row">
+                    <NsButton
+                      kind="ghost"
+                      :icon="ArrowRight20"
+                      @click="goToAppPage(instanceName, 'lists')"
+                    >
+                      {{ $t("settings.go_to_lists") }}
+                    </NsButton>
+                  </div>
+                </div>
+              </template>
+            </NsInfoCard>
+            <!-- outgoing mail -->
+            <NsInfoCard
+              light
+              :title="outgoingTitle"
+              :description="outgoingDescription"
+              :icon="Send32"
+              :loading="loading.getHealth"
+              class="min-height-card"
+            >
+              <template slot="content">
+                <!-- NsInfoCard ignores a slot that is empty on its first render -->
+                <div class="card-rows">
+                  <div v-if="outgoing.button" class="card-row">
+                    <NsButton
+                      kind="ghost"
+                      :icon="ArrowRight20"
+                      @click="goToSmarthost"
+                    >
+                      {{ $t("settings.go_to_smarthost") }}
+                    </NsButton>
+                  </div>
+                </div>
+              </template>
+            </NsInfoCard>
+          </div>
+        </cv-column>
+      </cv-row>
+    </template>
     <template v-if="!error.getStatus">
       <!-- services -->
       <cv-row>
@@ -181,13 +282,13 @@
           <h4>{{ $tc("status.services", 2) }}</h4>
         </cv-column>
       </cv-row>
-      <cv-row v-if="!loading.getStatus && !loading.getConfiguration">
+      <cv-row v-if="!loading.getStatus && configured !== null">
         <cv-column v-if="!status.services.length">
           <cv-tile light>
             <NsEmptyState :title="$t('status.no_services')"> </NsEmptyState>
           </cv-tile>
         </cv-column>
-        <cv-column v-else-if="!servicesList.length && !isConfigured">
+        <cv-column v-else-if="!servicesList.length && !configured">
           <cv-tile light>
             <NsEmptyState :title="$t('status.not_configured')"> </NsEmptyState>
           </cv-tile>
@@ -393,7 +494,27 @@ import {
 } from "@nethserver/ns8-ui-lib";
 import RestartModuleModal from "@/components/RestartModuleModal.vue";
 import { servicesToShow } from "@/servicesToShow";
+import {
+  healthWarnings,
+  isConfigured,
+  outgoingCard,
+  unreadValues,
+} from "@/health";
+import moduleTask from "@/mixins/moduleTask";
 import Restart20 from "@carbon/icons-vue/es/restart/20";
+import List32 from "@carbon/icons-vue/es/list/32";
+import Send32 from "@carbon/icons-vue/es/send/32";
+
+// Names of the values get-health could not read
+const UNREAD_LABELS = {
+  web: "status.sympa_webapp",
+  lists: "status.lists",
+  queue: "status.outgoing_mail",
+  route: "status.web_route",
+  smarthost: "status.smarthost",
+  mail_server: "settings.mail_server",
+  user_domain: "settings.user_domain",
+};
 
 export default {
   name: "Status",
@@ -404,6 +525,7 @@ export default {
     IconService,
     UtilService,
     PageTitleService,
+    moduleTask,
   ],
   pageTitle() {
     return this.$t("status.title") + " - " + this.appName;
@@ -416,8 +538,7 @@ export default {
       urlCheckInterval: null,
       isRedirectChecked: false,
       redirectTimeout: 0,
-      isRouteConfigured: false,
-      host: "",
+      health: null,
       status: {
         instance: "",
         services: [],
@@ -427,19 +548,21 @@ export default {
       backupRepositories: [],
       backups: [],
       Restart20,
+      List32,
+      Send32,
       isShownRestartModuleModal: false,
       imagesTablePage: [],
       imagesTableColumns: ["name", "size", "created"],
       volumesTablePage: [],
       volumesTableColumns: ["name", "mount", "created"],
       loading: {
-        getConfiguration: false,
+        getHealth: false,
         getStatus: false,
         listBackupRepositories: false,
         listBackups: false,
       },
       error: {
-        getConfiguration: "",
+        getHealth: "",
         getStatus: "",
         listBackupRepositories: "",
         listBackups: "",
@@ -472,12 +595,73 @@ export default {
     i18nVolumesTableColumns() {
       return this.i18nColumns(this.volumesTableColumns);
     },
-    isConfigured() {
-      // Unknown configuration: better show stopped services than hide them
-      return !!this.host || !!this.error.getConfiguration;
+    configured() {
+      return isConfigured({
+        health: this.health,
+        healthFailed: !!this.error.getHealth,
+        status: this.status,
+        statusFailed: !!this.error.getStatus,
+      });
     },
     servicesList() {
-      return servicesToShow(this.status.services, this.isConfigured);
+      return servicesToShow(this.status.services, this.configured);
+    },
+    host() {
+      return this.health ? this.health.host : "";
+    },
+    webDescription() {
+      if (!this.health) {
+        return "-";
+      }
+      return this.host || this.$t("status.not_configured");
+    },
+    lists() {
+      return this.health && this.health.lists;
+    },
+    warnings() {
+      return healthWarnings(this.health).map((name) => ({
+        name,
+        ...this.warningContent(name),
+      }));
+    },
+    unreadList() {
+      return unreadValues({
+        health: this.health,
+        status: this.status,
+        statusFailed: !!this.error.getStatus,
+      }).map((name) =>
+        // $tc picks the plural of "Mailing lists"
+        this.$tc(UNREAD_LABELS[name], 2)
+      );
+    },
+    outgoing() {
+      return outgoingCard(this.health);
+    },
+    outgoingTitle() {
+      switch (this.outgoing.state) {
+        case "no_smarthost":
+          return this.$t("status.outgoing_no_smarthost");
+        case "waiting":
+          return String(this.outgoing.waiting);
+        case "ready":
+          return this.$t("status.outgoing_ready");
+        default:
+          return "-";
+      }
+    },
+    outgoingDescription() {
+      const { state, waiting } = this.outgoing;
+
+      if (state === "waiting") {
+        return this.$tc("status.outgoing_waiting", waiting);
+      }
+      if (state === "no_smarthost" && waiting > 0) {
+        return this.$tc("status.outgoing_waiting_count", waiting);
+      }
+      if (state === "ready") {
+        return this.$t("status.outgoing_description");
+      }
+      return this.$t("status.outgoing_mail");
     },
   },
   beforeRouteEnter(to, from, next) {
@@ -500,7 +684,7 @@ export default {
     clearTimeout(this.redirectTimeout);
   },
   created() {
-    this.getConfiguration();
+    this.getHealth();
     this.getStatus();
     this.listBackupRepositories();
   },
@@ -508,53 +692,86 @@ export default {
     goToWebapp() {
       window.open(`https://${this.host}/sympa`, "_blank");
     },
-    async getConfiguration() {
-      this.loading.getConfiguration = true;
-      this.error.getConfiguration = "";
-      const taskAction = "get-configuration";
-      const eventId = this.getUuid();
+    async getHealth() {
+      this.loading.getHealth = true;
+      this.error.getHealth = "";
 
-      // register to task error
-      this.core.$root.$once(
-        `${taskAction}-aborted-${eventId}`,
-        this.getConfigurationAborted
-      );
+      try {
+        this.health = await this.moduleTask(this.instanceName, "get-health");
+      } catch (err) {
+        console.error("get-health failed", err);
+        this.error.getHealth = err.message;
+      }
+      this.loading.getHealth = false;
+    },
+    warningContent(name) {
+      const settings = {
+        actionLabel: this.$t("status.go_to_settings"),
+        action: () => this.goToAppPage(this.instanceName, "settings"),
+      };
+      const smarthost = {
+        actionLabel: this.$t("settings.go_to_smarthost"),
+        action: this.goToSmarthost,
+      };
 
-      // register to task completion
-      this.core.$root.$once(
-        `${taskAction}-completed-${eventId}`,
-        this.getConfigurationCompleted
-      );
-
-      const res = await to(
-        this.createModuleTaskForApp(this.instanceName, {
-          action: taskAction,
-          extra: {
-            title: this.$t("action." + taskAction),
-            isNotificationHidden: true,
-            eventId,
-          },
-        })
-      );
-      const err = res[0];
-
-      if (err) {
-        console.error(`error creating task ${taskAction}`, err);
-        this.error.getConfiguration = this.getErrorMessage(err);
-        this.loading.getConfiguration = false;
-        return;
+      switch (name) {
+        case "not_published":
+          return {
+            title: this.$t("settings.no_route"),
+            description: this.$t("settings.no_route_description"),
+            ...settings,
+          };
+        case "web":
+          return {
+            title: this.$t("status.warning_web_title"),
+            description: this.$t("status.warning_web_description"),
+            actionLabel: this.core.$t("system_logs.card_button_label"),
+            action: this.goToLogs,
+          };
+        case "mail_server_gone":
+          return {
+            title: this.$t("status.warning_mail_server_gone_title"),
+            description: this.$t("status.warning_mail_server_gone_description"),
+            ...settings,
+          };
+        case "no_smarthost":
+          return {
+            title: this.$t("settings.smarthost_missing"),
+            description: this.$t("settings.smarthost_missing_description"),
+            ...smarthost,
+          };
+        case "user_domain":
+          return {
+            title: this.$t("status.warning_user_domain_title"),
+            description: this.$t("status.warning_user_domain_description", {
+              domain: this.health.user_domain,
+            }),
+            ...settings,
+          };
+        case "stuck":
+          return {
+            title: this.$t("status.warning_stuck_title"),
+            description: this.stuckDescription(),
+            ...smarthost,
+          };
       }
     },
-    getConfigurationAborted(taskResult, taskContext) {
-      console.error(`${taskContext.action} aborted`, taskResult);
-      this.error.getConfiguration = this.$t("error.generic_error");
-      this.loading.getConfiguration = false;
+    stuckDescription() {
+      const { stuck, stuck_reason: reason } = this.health.queue;
+      const count = this.$tc("status.warning_stuck_description", stuck);
+
+      // Apart from $tc, which would cut a reason holding a "|"
+      return reason
+        ? `${count} ${this.$t("status.warning_stuck_reason", { reason })}`
+        : count;
     },
-    getConfigurationCompleted(taskContext, taskResult) {
-      const config = taskResult.output;
-      this.host = config.host;
-      this.isRouteConfigured = config.has_route;
-      this.loading.getConfiguration = false;
+    goToSmarthost() {
+      this.core.$router.push("/settings/smarthost");
+    },
+    goToLogs() {
+      this.core.$router.push(
+        `/system-logs?context=module&selectedAppId=${this.instanceName}`
+      );
     },
     i18nColumns(cols) {
       return cols.map((col) => this.$t(`status.${col}`));
@@ -725,6 +942,10 @@ export default {
 
 <style scoped lang="scss">
 @import "../styles/carbon-utils";
+
+.subscriptions {
+  text-align: center;
+}
 
 .break-word {
   word-wrap: break-word;
