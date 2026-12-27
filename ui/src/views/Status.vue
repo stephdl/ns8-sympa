@@ -232,7 +232,7 @@
             >
               <template slot="content">
                 <div class="card-rows">
-                  <div v-if="lists" class="card-row">
+                  <div v-if="lists" class="card-row subscriptions">
                     {{ $tc("status.subscriptions", lists.subscriptions) }}
                   </div>
                   <div class="card-row">
@@ -257,8 +257,9 @@
               class="min-height-card"
             >
               <template slot="content">
-                <div v-if="outgoing.button" class="card-rows">
-                  <div class="card-row">
+                <!-- NsInfoCard ignores a slot that is empty on its first render -->
+                <div class="card-rows">
+                  <div v-if="outgoing.button" class="card-row">
                     <NsButton
                       kind="ghost"
                       :icon="ArrowRight20"
@@ -941,6 +942,10 @@ export default {
 
 <style scoped lang="scss">
 @import "../styles/carbon-utils";
+
+.subscriptions {
+  text-align: center;
+}
 
 .break-word {
   word-wrap: break-word;
