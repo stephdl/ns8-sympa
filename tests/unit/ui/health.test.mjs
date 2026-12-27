@@ -7,7 +7,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   healthWarnings,
+  incomingCard,
   isConfigured,
+  mailNotChecked,
   outgoingCard,
   unreadValues,
 } from "../../../ui/src/health.js";
@@ -59,6 +61,22 @@ const allNull = health({
   lists: null,
   queue: null,
 });
+
+function mailLink(overrides = {}) {
+  return {
+    mail_module: "mail1",
+    mail_server_read: true,
+    relay_rule_ok: true,
+    missing_addresses: 0,
+    ...overrides,
+  };
+}
+
+const nothingAsked = {
+  mail_server_read: null,
+  relay_rule_ok: null,
+  missing_addresses: null,
+};
 
 const queue = (waiting, stuck = 0) => ({ waiting, stuck, stuck_reason: null });
 
@@ -227,4 +245,90 @@ test("draws each case of the outgoing mail card", () => {
     });
   }
   assert.equal(outgoingCard(null).state, "unknown");
+});
+
+test("raises no mail warning on good, unread or missing values", () => {
+  const values = [
+    mailLink(),
+    mailLink({ mail_module: null, ...nothingAsked }),
+    mailLink({ relay_rule_ok: null, missing_addresses: null }),
+    null,
+  ];
+  for (const value of values) {
+    assert.deepEqual(healthWarnings(health(), value), []);
+  }
+});
+
+test("raises each mail warning alone and both together", () => {
+  const cases = [
+    [{ relay_rule_ok: false }, ["relay_rule"]],
+    [{ missing_addresses: 2 }, ["addresses"]],
+    [
+      { relay_rule_ok: false, missing_addresses: 2 },
+      ["relay_rule", "addresses"],
+    ],
+  ];
+  for (const [overrides, names] of cases) {
+    assert.deepEqual(healthWarnings(health(), mailLink(overrides)), names);
+  }
+});
+
+test("orders the mail warnings among the others", () => {
+  const value = health({
+    has_route: false,
+    web_answers: false,
+    mail_module: "",
+    smarthost_enabled: false,
+    user_domain_found: false,
+  });
+  const link = mailLink({ relay_rule_ok: false, missing_addresses: 1 });
+  assert.deepEqual(healthWarnings(value, link), [
+    "not_published",
+    "web",
+    "mail_server_gone",
+    "no_smarthost",
+    "relay_rule",
+    "addresses",
+    "user_domain",
+  ]);
+});
+
+test("warns about mail without health", () => {
+  const link = mailLink({ relay_rule_ok: false });
+  assert.deepEqual(healthWarnings(null, link), ["relay_rule"]);
+});
+
+test("warns once when the mail server is gone", () => {
+  const link = mailLink({ mail_module: "", ...nothingAsked });
+  assert.deepEqual(healthWarnings(health({ mail_module: "" }), link), [
+    "mail_server_gone",
+  ]);
+});
+
+test("draws each case of the incoming mail card", () => {
+  const cases = [
+    [null, "unknown", 0],
+    [mailLink({ mail_module: "", ...nothingAsked }), "no_mail_server", 0],
+    [
+      mailLink({ relay_rule_ok: false, missing_addresses: 3 }),
+      "no_relay_rule",
+      3,
+    ],
+    [mailLink({ missing_addresses: 1 }), "missing", 1],
+    [mailLink({ relay_rule_ok: null, missing_addresses: 5 }), "missing", 5],
+    [mailLink(), "ready", 0],
+    [mailLink({ missing_addresses: null }), "unknown", 0],
+    [mailLink({ relay_rule_ok: null }), "unknown", 0],
+    [mailLink({ mail_module: null, ...nothingAsked }), "unknown", 0],
+  ];
+  for (const [value, state, missing] of cases) {
+    assert.deepEqual(incomingCard(value), { state, missing });
+  }
+});
+
+test("says not checked only when a read of the mail server failed", () => {
+  assert.equal(mailNotChecked(mailLink({ mail_server_read: false })), true);
+  for (const value of [mailLink(), mailLink(nothingAsked), null]) {
+    assert.equal(mailNotChecked(value), false);
+  }
 });

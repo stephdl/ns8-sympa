@@ -128,7 +128,19 @@
     "not_read_title": "No se pueden leer algunos valores",
     "not_read_description": "No leídos: {values}. Si Sympa acaba de arrancar, recargue la página. De lo contrario, revise los registros.",
     "web_route": "Ruta web",
-    "smarthost": "Smarthost del clúster"
+    "smarthost": "Smarthost del clúster",
+    "incoming_mail": "Correo entrante",
+    "incoming_ready": "Listo",
+    "incoming_no_mail_server": "Sin servidor de correo",
+    "incoming_no_relay_rule": "Sin regla de reenvío",
+    "incoming_addresses_missing": "Falta 1 dirección | Faltan {count} direcciones",
+    "incoming_description": "Correo entrante: {mail} reenvía {domain} a Sympa",
+    "warning_relay_rule_title": "El correo de las listas no llega a Sympa",
+    "warning_relay_rule_description": "{mail} no tiene ninguna regla de reenvío activa para esta instancia. Guarde de nuevo la configuración para repararla.",
+    "warning_addresses_title": "Faltan direcciones de correo",
+    "warning_addresses_description": "1 dirección de Sympa o de una lista abierta no reenvía a esta instancia en {mail}. Créela en la página Listas. | {count} direcciones de Sympa o de listas abiertas no reenvían a esta instancia en {mail}. Créelas en la página Listas.",
+    "mail_not_checked": "Correo entrante no comprobado",
+    "mail_not_checked_description": "No se pueden leer las direcciones ni las reglas de reenvío de {mail}."
   },
   "about": {
     "title": "Acerca de"
@@ -150,7 +162,8 @@
     "list-domains": "Listar dominios",
     "add-address": "Añadir dirección",
     "remove-address": "Quitar dirección",
-    "get-health": "Obtener el estado de salud"
+    "get-health": "Obtener el estado de salud",
+    "get-mail-link": "Comprobar el correo entrante"
   },
   "task": {
     "cannot_create_task": "No se puede crear la tarea {action}"

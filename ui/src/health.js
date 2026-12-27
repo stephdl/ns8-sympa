@@ -20,18 +20,20 @@ export function isConfigured({ health, healthFailed, status, statusFailed }) {
 }
 
 // In the order of the page. An unread value (null) never warns.
-export function healthWarnings(health) {
-  if (!health) {
-    return [];
-  }
-  const noSmarthost = health.smarthost_enabled === false;
-  const stuck = !!health.queue && health.queue.stuck > 0;
+export function healthWarnings(health, mailLink) {
+  // The two come from separate actions: each one warns without the other
+  const read = health || {};
+  const link = mailLink || {};
+  const noSmarthost = read.smarthost_enabled === false;
+  const stuck = !!read.queue && read.queue.stuck > 0;
   return [
-    ["not_published", health.has_route === false],
-    ["web", health.web_answers === false],
-    ["mail_server_gone", health.mail_module === ""],
+    ["not_published", read.has_route === false],
+    ["web", read.web_answers === false],
+    ["mail_server_gone", read.mail_module === ""],
     ["no_smarthost", noSmarthost],
-    ["user_domain", health.user_domain_found === false],
+    ["relay_rule", link.relay_rule_ok === false],
+    ["addresses", link.missing_addresses > 0],
+    ["user_domain", read.user_domain_found === false],
     ["stuck", stuck && !noSmarthost],
   ]
     .filter(([, shown]) => shown)
@@ -61,6 +63,27 @@ export function unreadValues({ health, status, statusFailed }) {
   ]
     .filter(([, unread]) => unread)
     .map(([name]) => name);
+}
+
+// State of the incoming mail card, with its number of missing addresses
+export function incomingCard(mailLink) {
+  const link = mailLink || {};
+  const missing = link.missing_addresses > 0 ? link.missing_addresses : 0;
+  let state = "unknown";
+  if (link.mail_module === "") {
+    state = "no_mail_server";
+  } else if (link.relay_rule_ok === false) {
+    state = "no_relay_rule";
+  } else if (missing) {
+    state = "missing";
+  } else if (link.relay_rule_ok && link.missing_addresses === 0) {
+    state = "ready";
+  }
+  return { state, missing };
+}
+
+export function mailNotChecked(mailLink) {
+  return !!mailLink && mailLink.mail_server_read === false;
 }
 
 // State of the outgoing mail card, with its number and its button

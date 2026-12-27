@@ -161,6 +161,40 @@ Start sympa again
     Wait Until Keyword Succeeds    30 times    5 seconds    Web interface answers
     Wait Until Keyword Succeeds    30 times    5 seconds    SMTP service answers
 
+Declare the mail address
+    [Arguments]    ${local}
+    Run task    module/${mail_id}/add-address
+    ...    {"atype":"domain","domain":"${list_domain}","local":"${local}","destinations":[{"dtype":"external","name":"${local}@${inbound}"}]}
+
+Mail link is
+    [Arguments]    ${rule_ok}    ${missing}
+    ${link} =    Run task    module/${module_id}/get-mail-link    {}
+    Should Be True    $link == {'mail_module': $mail_id, 'mail_server_read': True, 'relay_rule_ok': ${rule_ok}, 'missing_addresses': ${missing}}
+
+Mail server state
+    ${addresses} =    Run task    module/${mail_id}/list-addresses    {}
+    ${rules} =    Run task    module/${mail_id}/list-relay-rules    {}
+    ${state} =    Create List    ${addresses}    ${rules}
+    RETURN    ${state}
+
+Sympa relay rules
+    ${response} =    Run task    module/${mail_id}/list-relay-rules    {}
+    ${rules} =    Evaluate    [r for r in $response['rules'] if r['rule_subject'] == '${inbound}']
+    RETURN    ${rules}
+
+Put the relay rule back
+    [Arguments]    ${rule}
+    # None: the case failed before it removed the rule
+    IF    $rule is None    RETURN
+    # The save under test may have failed: add the rule without it
+    ${rules} =    Sympa relay rules
+    IF    $rules    RETURN
+    ${data} =    Evaluate
+    ...    json.dumps(dict({k: v for k, v in $rule.items() if k in ('rule_type', 'rule_subject', 'host', 'port', 'enabled')}, mandatory_tls=$rule['tls'], username='', password=''))
+    ...    modules=json
+    # The mail module probes our Postfix, which may still be restarting
+    Wait Until Keyword Succeeds    30 times    5 seconds    Run task    module/${mail_id}/add-relay-rule    ${data}
+
 *** Test Cases ***
 Check if sympa is installed correctly
     # The update scenario starts from the release published in the stephdl forge,
@@ -183,6 +217,11 @@ Check if sympa configuration reads back
     ${mail} =    Evaluate    [m for m in $config['mail_servers'] if m['module_id'] == '${mail_id}'][0]
     Set Global Variable    ${mail_uuid}    ${mail}[uuid]
     Set Global Variable    ${user_domain}    ${mail}[internal_domain]
+
+Check if get-mail-link answers before the configuration
+    Skip If    '${SCENARIO}' == 'update'    the release under update has no such action
+    ${link} =    Run task    module/${module_id}/get-mail-link    {}
+    Should Be True    $link == {'mail_module': '', 'mail_server_read': None, 'relay_rule_ok': None, 'missing_addresses': None}
 
 Check if lists cannot be created before the configuration
     Skip If    '${SCENARIO}' == 'update'    the release under update fails here with a traceback
@@ -210,11 +249,10 @@ Declare the mail addresses of sympa and of the list
     # The UI declares them in production: create-list does not
     ${response} =    Run task    module/${module_id}/list-lists    {}
     ${config} =    Run task    module/${module_id}/get-configuration    {}
-    ${inbound} =    Set Variable    ${config}[inbound_domain]
+    Set Global Variable    ${inbound}    ${config}[inbound_domain]
     ${locals} =    Evaluate    $response['robot_addresses'] + ['${list_name}' + s for s in $response['list_suffixes']]
     FOR    ${local}    IN    @{locals}
-        Run task    module/${mail_id}/add-address
-        ...    {"atype":"domain","domain":"${list_domain}","local":"${local}","destinations":[{"dtype":"external","name":"${local}@${inbound}"}]}
+        Declare the mail address    ${local}
     END
     Set Global Variable    @{sympa_locals}    @{locals}
     Set Global Variable    ${robot_address}    ${response['robot_addresses'][0]}@${list_domain}
@@ -261,6 +299,23 @@ Check if get-health reports a running sympa
     Should Be Equal As Integers    ${health}[lists][subscriptions]    2
     Should Not Be Equal    ${health}[queue]    ${NONE}
 
+Check if get-mail-link reports a ready link
+    ${before} =    Mail server state
+    ${out} =    Run task    module/${module_id}/get-mail-link    {}    decode_json=${FALSE}
+    Should Not Contain    ${out}    @
+    Should Not Contain    ${out}    ${list_name}
+    Mail link is    True    0
+    ${after} =    Mail server state
+    Should Be Equal    ${after}    ${before}
+
+Check if get-mail-link finds a missing address
+    Run task    module/${mail_id}/remove-address
+    ...    {"atype":"domain","domain":"${list_domain}","local":"${list_name}-editor"}
+    Mail link is    True    1
+    [Teardown]    Run Keywords
+    ...    Declare the mail address    ${list_name}-editor
+    ...    AND    Mail link is    True    0
+
 Check if a message without smarthost waits in the queue
     ${smarthost} =    Run task    cluster/get-smarthost    {}
     Skip If    $smarthost['enabled']    the cluster has a smarthost
@@ -292,6 +347,8 @@ Check if get-health reports a stopped sympa
     Should Be Equal    ${health}[lists]    ${NONE}
     Should Be Equal    ${health}[queue]    ${NONE}
     Should Be Equal    ${health}[host]    ${sympa_host}
+    # PostgreSQL is down with the pod: the open lists are unknown
+    Mail link is    True    None
     [Teardown]    Start sympa again
 
 Check if a bounce to the robot is not sent to the listmaster
@@ -374,6 +431,12 @@ Check if list mail reaches the subscribers
     Wait Until Keyword Succeeds    30 times    5 seconds    Mailbox has a message    ${subject}
 
 Check if sympa can be reconfigured
+    Set Test Variable    ${saved_rule}    ${NONE}
+    ${rules} =    Sympa relay rules
+    Should Not Be Empty    ${rules}
+    Set Test Variable    ${saved_rule}    ${rules}[0]
+    Run task    module/${mail_id}/remove-relay-rule    {"rule_subject":"${inbound}"}
+    Mail link is    False    0
     ${old_host} =    Set Variable    ${sympa_host}
     Set Global Variable    ${sympa_host}    sympa2.domain.test
     Configure sympa    listmasters=["admin@${list_domain}","boss@${list_domain}"]    lang=fr
@@ -386,6 +449,8 @@ Check if sympa can be reconfigured
     Should Contain    ${conf}    listmaster admin@${list_domain},boss@${list_domain}
     Should Contain    ${conf}    lang fr
     Should Contain    ${conf}    wwsympa_url https://${sympa_host}/sympa
+    Mail link is    True    0
+    [Teardown]    Put the relay rule back    ${saved_rule}
 
 Check if the list can be destroyed
     Run task    module/${module_id}/destroy-list    {"name":"${list_name}"}

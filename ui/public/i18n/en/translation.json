@@ -56,7 +56,19 @@
     "not_read_title": "Some values cannot be read",
     "not_read_description": "Not read: {values}. If Sympa has just started, reload the page. Otherwise, check the logs.",
     "web_route": "Web route",
-    "smarthost": "Cluster smarthost"
+    "smarthost": "Cluster smarthost",
+    "incoming_mail": "Incoming mail",
+    "incoming_ready": "Ready",
+    "incoming_no_mail_server": "No mail server",
+    "incoming_no_relay_rule": "No relay rule",
+    "incoming_addresses_missing": "1 address missing | {count} addresses missing",
+    "incoming_description": "Incoming mail: {mail} forwards {domain} to Sympa",
+    "warning_relay_rule_title": "List mail does not reach Sympa",
+    "warning_relay_rule_description": "{mail} has no active relay rule for this instance. Save the settings again to repair it.",
+    "warning_addresses_title": "Mail addresses are missing",
+    "warning_addresses_description": "1 address of Sympa or of an open list does not forward to this instance in {mail}. Create it on the Lists page. | {count} addresses of Sympa or of open lists do not forward to this instance in {mail}. Create them on the Lists page.",
+    "mail_not_checked": "Incoming mail not checked",
+    "mail_not_checked_description": "The addresses and the relay rules of {mail} cannot be read."
   },
   "settings": {
     "title": "Settings",
@@ -141,7 +153,8 @@
     "list-domains": "List domains",
     "add-address": "Add address",
     "remove-address": "Remove address",
-    "get-health": "Get health"
+    "get-health": "Get health",
+    "get-mail-link": "Check incoming mail"
   },
   "error": {
     "error": "Error",

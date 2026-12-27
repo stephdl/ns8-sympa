@@ -6,8 +6,8 @@
 #
 
 #
-# The module cannot read the addresses of the mail module: the UI checks
-# them with the token of the logged admin
+# The module can read the addresses of the mail module, not create or remove
+# them: the UI does it all with the token of the logged admin
 #
 
 import os

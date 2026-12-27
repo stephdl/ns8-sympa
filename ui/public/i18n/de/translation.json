@@ -128,7 +128,19 @@
     "not_read_title": "Einige Werte können nicht gelesen werden",
     "not_read_description": "Nicht gelesen: {values}. Falls Sympa gerade gestartet wurde, laden Sie die Seite neu. Andernfalls prüfen Sie die Protokolle.",
     "web_route": "Web-Route",
-    "smarthost": "Smarthost des Clusters"
+    "smarthost": "Smarthost des Clusters",
+    "incoming_mail": "Eingehende E-Mails",
+    "incoming_ready": "Bereit",
+    "incoming_no_mail_server": "Kein Mailserver",
+    "incoming_no_relay_rule": "Keine Relay-Regel",
+    "incoming_addresses_missing": "1 Adresse fehlt | {count} Adressen fehlen",
+    "incoming_description": "Eingehende E-Mails: {mail} leitet {domain} an Sympa weiter",
+    "warning_relay_rule_title": "Listen-E-Mails erreichen Sympa nicht",
+    "warning_relay_rule_description": "{mail} hat keine aktive Relay-Regel für diese Instanz. Speichern Sie die Einstellungen erneut, um sie zu reparieren.",
+    "warning_addresses_title": "E-Mail-Adressen fehlen",
+    "warning_addresses_description": "1 Adresse von Sympa oder einer offenen Liste leitet in {mail} nicht an diese Instanz weiter. Erstellen Sie sie auf der Seite „Listen“. | {count} Adressen von Sympa oder offenen Listen leiten in {mail} nicht an diese Instanz weiter. Erstellen Sie sie auf der Seite „Listen“.",
+    "mail_not_checked": "Eingehende E-Mails nicht geprüft",
+    "mail_not_checked_description": "Die Adressen und die Relay-Regeln von {mail} können nicht gelesen werden."
   },
   "about": {
     "title": "Über"
@@ -150,7 +162,8 @@
     "list-domains": "Domains anzeigen",
     "add-address": "Adresse hinzufügen",
     "remove-address": "Adresse entfernen",
-    "get-health": "Zustand abrufen"
+    "get-health": "Zustand abrufen",
+    "get-mail-link": "Eingehende E-Mails prüfen"
   },
   "task": {
     "cannot_create_task": "{action} kann nicht erstellt werden"

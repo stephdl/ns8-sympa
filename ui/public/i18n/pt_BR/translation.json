@@ -56,7 +56,19 @@
     "not_read_title": "Não é possível ler alguns valores",
     "not_read_description": "Não lidos: {values}. Se o Sympa acabou de iniciar, recarregue a página. Caso contrário, verifique os logs.",
     "web_route": "Rota web",
-    "smarthost": "Smarthost do cluster"
+    "smarthost": "Smarthost do cluster",
+    "incoming_mail": "E-mail de entrada",
+    "incoming_ready": "Pronto",
+    "incoming_no_mail_server": "Sem servidor de e-mail",
+    "incoming_no_relay_rule": "Sem regra de retransmissão",
+    "incoming_addresses_missing": "Falta 1 endereço | Faltam {count} endereços",
+    "incoming_description": "E-mail de entrada: {mail} encaminha {domain} para o Sympa",
+    "warning_relay_rule_title": "O e-mail das listas não chega ao Sympa",
+    "warning_relay_rule_description": "{mail} não tem nenhuma regra de retransmissão ativa para esta instância. Salve as configurações novamente para repará-la.",
+    "warning_addresses_title": "Faltam endereços de e-mail",
+    "warning_addresses_description": "1 endereço do Sympa ou de uma lista aberta não encaminha para esta instância em {mail}. Crie-o na página Listas. | {count} endereços do Sympa ou de listas abertas não encaminham para esta instância em {mail}. Crie-os na página Listas.",
+    "mail_not_checked": "E-mail de entrada não verificado",
+    "mail_not_checked_description": "Não é possível ler os endereços e as regras de retransmissão de {mail}."
   },
   "error": {
     "403": "Operação não autorizada",
@@ -90,7 +102,8 @@
     "list-domains": "Listar domínios",
     "add-address": "Adicionar endereço",
     "remove-address": "Remover endereço",
-    "get-health": "Obter a saúde"
+    "get-health": "Obter a saúde",
+    "get-mail-link": "Verificar o e-mail de entrada"
   },
   "task": {
     "cannot_create_task": "Não é possível criar a tarefa {action}"
