@@ -525,6 +525,7 @@
       :visible="isShownRestartModuleModal"
       :node="status.node"
       @hide="isShownRestartModuleModal = false"
+      @restarted="loadStatus"
     />
   </cv-grid>
 </template>
@@ -772,14 +773,17 @@ export default {
     clearTimeout(this.redirectTimeout);
   },
   created() {
-    this.getHealth();
-    this.getMailLink();
-    this.getStatus();
+    this.loadStatus();
     this.listBackupRepositories();
   },
   methods: {
     goToWebapp() {
       window.open(`https://${this.host}/sympa`, "_blank");
+    },
+    loadStatus() {
+      this.getHealth();
+      this.getMailLink();
+      this.getStatus();
     },
     async getHealth() {
       this.loading.getHealth = true;
