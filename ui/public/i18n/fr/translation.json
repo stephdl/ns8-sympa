@@ -66,7 +66,7 @@
     "warning_relay_rule_title": "Le courrier des listes n'arrive pas à Sympa",
     "warning_relay_rule_description": "{mail} n'a aucune règle de relais active pour cette instance. Enregistrez à nouveau les réglages pour la réparer.",
     "warning_addresses_title": "Des adresses email manquent",
-    "warning_addresses_description": "1 adresse de Sympa ou d'une liste ouverte ne transfère pas vers cette instance dans {mail}. Créez-la sur la page Listes. | {count} adresses de Sympa ou de listes ouvertes ne transfèrent pas vers cette instance dans {mail}. Créez-les sur la page Listes.",
+    "warning_addresses_description": "1 adresse de Sympa ou d'une liste ouverte ne transfère pas vers cette instance dans {mail}. Créez-la sur la page Listes. Si la page Listes indique que l'adresse existe déjà, corrigez-la dans l'application Mail. | {count} adresses de Sympa ou de listes ouvertes ne transfèrent pas vers cette instance dans {mail}. Créez-les sur la page Listes. Si la page Listes indique qu'une adresse existe déjà, corrigez-la dans l'application Mail.",
     "mail_not_checked": "Courrier entrant non vérifié",
     "mail_not_checked_description": "Les adresses et les règles de relais de {mail} ne peuvent pas être lues."
   },
@@ -139,6 +139,7 @@
     "remove_all_addresses_description": "{count} adresses de {mail} renvoient vers cette instance et seront retirées : {addresses}. Les listes ne recevront plus de courrier.",
     "addresses_removed": "Adresses email retirées",
     "addresses_removed_description": "{count} adresses ont été retirées de {mail}.",
+    "addresses_left_description": "Des adresses de {mail}, le serveur de messagerie précédent, renvoient peut-être encore vers cette instance. Retirez-les dans l'application Mail avant de supprimer l'instance.",
     "no_address_to_remove": "Aucune adresse de {mail} ne renvoie vers cette instance. Vous pouvez supprimer l'instance."
   },
   "about": {

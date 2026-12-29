@@ -66,7 +66,7 @@
     "warning_relay_rule_title": "List mail does not reach Sympa",
     "warning_relay_rule_description": "{mail} has no active relay rule for this instance. Save the settings again to repair it.",
     "warning_addresses_title": "Mail addresses are missing",
-    "warning_addresses_description": "1 address of Sympa or of an open list does not forward to this instance in {mail}. Create it on the Lists page. | {count} addresses of Sympa or of open lists do not forward to this instance in {mail}. Create them on the Lists page.",
+    "warning_addresses_description": "1 address of Sympa or of an open list does not forward to this instance in {mail}. Create it on the Lists page. If the Lists page says that the address already exists, correct it in the Mail application. | {count} addresses of Sympa or of open lists do not forward to this instance in {mail}. Create them on the Lists page. If the Lists page says that an address already exists, correct it in the Mail application.",
     "mail_not_checked": "Incoming mail not checked",
     "mail_not_checked_description": "The addresses and the relay rules of {mail} cannot be read."
   },
@@ -139,6 +139,7 @@
     "remove_all_addresses_description": "{count} addresses of {mail} forward to this instance and will be removed: {addresses}. The lists stop receiving mail.",
     "addresses_removed": "Mail addresses removed",
     "addresses_removed_description": "{count} addresses were removed from {mail}.",
+    "addresses_left_description": "Addresses of {mail}, the previous mail server, may still forward to this instance. Remove them in the Mail application before you remove the instance.",
     "no_address_to_remove": "No address of {mail} forwards to this instance. You can remove the instance."
   },
   "about": {

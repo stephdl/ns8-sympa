@@ -80,6 +80,7 @@
     "remove_all_addresses_description": "{count} direcciones de {mail} reenvían a esta instancia y se quitarán: {addresses}. Las listas dejarán de recibir correo.",
     "addresses_removed": "Direcciones de correo quitadas",
     "addresses_removed_description": "Se quitaron {count} direcciones de {mail}.",
+    "addresses_left_description": "Es posible que algunas direcciones de {mail}, el servidor de correo anterior, aún reenvíen a esta instancia. Quítalas en la aplicación Mail antes de quitar la instancia.",
     "no_address_to_remove": "Ninguna dirección de {mail} reenvía a esta instancia. Puedes quitar la instancia."
   },
   "common": {
@@ -149,7 +150,7 @@
     "warning_relay_rule_title": "El correo de las listas no llega a Sympa",
     "warning_relay_rule_description": "{mail} no tiene ninguna regla de reenvío activa para esta instancia. Guarde de nuevo la configuración para repararla.",
     "warning_addresses_title": "Faltan direcciones de correo",
-    "warning_addresses_description": "1 dirección de Sympa o de una lista abierta no reenvía a esta instancia en {mail}. Créela en la página Listas. | {count} direcciones de Sympa o de listas abiertas no reenvían a esta instancia en {mail}. Créelas en la página Listas.",
+    "warning_addresses_description": "1 dirección de Sympa o de una lista abierta no reenvía a esta instancia en {mail}. Créela en la página Listas. Si la página Listas indica que la dirección ya existe, corríjala en la aplicación Mail. | {count} direcciones de Sympa o de listas abiertas no reenvían a esta instancia en {mail}. Créelas en la página Listas. Si la página Listas indica que una dirección ya existe, corríjala en la aplicación Mail.",
     "mail_not_checked": "Correo entrante no comprobado",
     "mail_not_checked_description": "No se pueden leer las direcciones ni las reglas de reenvío de {mail}."
   },

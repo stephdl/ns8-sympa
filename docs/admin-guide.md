@@ -157,7 +157,8 @@ run `add-address` and `remove-address` on the mail server.
 - When the mail server or the list domain changes in Settings, the page moves the Sympa
   addresses after saving. This is possible only before the first list. If the move fails, the
   **List mail** section shows **Mail addresses not moved**. Create the missing addresses from
-  the Lists page.
+  the Lists page. The old addresses stay in the Mail application: remove them there. **Before
+  removing the instance** also finds them, unless the mail server changed.
 
 The page removes only the addresses that forward to this instance.
 

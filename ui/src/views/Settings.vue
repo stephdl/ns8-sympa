@@ -318,6 +318,13 @@
             <p>{{ $t("settings.before_removing_intro") }}</p>
           </div>
           <div class="section-body">
+            <p v-if="previousMail" class="mg-bottom maxwidth">
+              {{
+                $t("settings.addresses_left_description", {
+                  mail: previousMail,
+                })
+              }}
+            </p>
             <p v-if="cleanupAddresses.length" class="mg-bottom maxwidth">
               {{
                 $t("settings.before_removing_description", {
@@ -326,13 +333,16 @@
                 })
               }}
             </p>
-            <p v-else-if="cleanupLoaded" class="mg-bottom maxwidth">
+            <p
+              v-else-if="cleanupLoaded && !previousMail"
+              class="mg-bottom maxwidth"
+            >
               {{
                 $t("settings.no_address_to_remove", { mail: saved.mailModule })
               }}
             </p>
             <cv-skeleton-text
-              v-else-if="!cleanupError"
+              v-else-if="!cleanupLoaded && !cleanupError"
               class="mg-bottom maxwidth"
             />
             <NsInlineNotification
@@ -378,7 +388,9 @@
         $t('settings.remove_all_addresses_description', {
           count: cleanupAddresses.length,
           mail: saved.mailModule,
-          addresses: cleanupAddresses.join(', '),
+          addresses: cleanupAddresses
+            .map((a) => `${a.local}@${a.domain}`)
+            .join(', '),
         })
       "
       :typeToConfirm="core.$t('common.type_to_confirm', { name: instanceName })"
@@ -475,6 +487,8 @@ export default {
       // Saved mail server and list domain, to move the addresses after a change
       saved: { mailModule: "", listDomain: "", inbound: "" },
       moveError: "",
+      // Mail server that may keep addresses after a failed move
+      previousMail: "",
       isCleanupShown: false,
       cleanupAddresses: [],
       cleanupError: "",
@@ -925,14 +939,14 @@ export default {
         return;
       }
       try {
-        const state = await this.readMailState(
+        const addresses = await this.readOwnAddresses(
           this.saved.mailModule,
-          this.saved.listDomain
-        );
-        this.cleanupAddresses = this.sympaAddresses(
-          state,
           this.saved.inbound
-        ).sort();
+        );
+        this.cleanupAddresses = addresses.sort(
+          (a, b) =>
+            a.domain.localeCompare(b.domain) || a.local.localeCompare(b.local)
+        );
         this.cleanupLoaded = true;
       } catch (err) {
         this.cleanupAddresses = [];
@@ -951,12 +965,17 @@ export default {
     async removeAllAddresses() {
       this.loading.cleanup = true;
       try {
-        await this.withdrawAddresses(
-          this.saved.mailModule,
-          this.saved.listDomain,
-          this.saved.inbound,
-          this.cleanupAddresses
-        );
+        const domains = new Set(this.cleanupAddresses.map((a) => a.domain));
+        for (const domain of domains) {
+          await this.withdrawAddresses(
+            this.saved.mailModule,
+            domain,
+            this.saved.inbound,
+            this.cleanupAddresses
+              .filter((a) => a.domain === domain)
+              .map((a) => a.local)
+          );
+        }
         this.cleanupDone = this.cleanupAddresses.length;
         this.isCleanupShown = false;
         await this.loadCleanupAddresses();
@@ -985,6 +1004,12 @@ export default {
         await this.dropAddresses(before.mailModule, before.listDomain, locals);
       } catch (err) {
         this.moveError = this.addressErrorMessage(err, after.listDomain);
+        if (before.mailModule !== after.mailModule) {
+          this.previousMail = this.previousMail || before.mailModule;
+        }
+      }
+      if (this.previousMail === after.mailModule) {
+        this.previousMail = "";
       }
     },
   },

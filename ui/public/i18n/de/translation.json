@@ -80,6 +80,7 @@
     "remove_all_addresses_description": "{count} Adressen von {mail} leiten an diese Instanz weiter und werden entfernt: {addresses}. Die Listen empfangen keine E-Mails mehr.",
     "addresses_removed": "E-Mail-Adressen entfernt",
     "addresses_removed_description": "{count} Adressen wurden aus {mail} entfernt.",
+    "addresses_left_description": "Adressen von {mail}, dem vorherigen Mailserver, leiten möglicherweise noch an diese Instanz weiter. Entfernen Sie sie in der Anwendung Mail, bevor Sie die Instanz entfernen.",
     "no_address_to_remove": "Keine Adresse von {mail} leitet an diese Instanz weiter. Sie können die Instanz entfernen."
   },
   "common": {
@@ -149,7 +150,7 @@
     "warning_relay_rule_title": "Listen-E-Mails erreichen Sympa nicht",
     "warning_relay_rule_description": "{mail} hat keine aktive Relay-Regel für diese Instanz. Speichern Sie die Einstellungen erneut, um sie zu reparieren.",
     "warning_addresses_title": "E-Mail-Adressen fehlen",
-    "warning_addresses_description": "1 Adresse von Sympa oder einer offenen Liste leitet in {mail} nicht an diese Instanz weiter. Erstellen Sie sie auf der Seite „Listen“. | {count} Adressen von Sympa oder offenen Listen leiten in {mail} nicht an diese Instanz weiter. Erstellen Sie sie auf der Seite „Listen“.",
+    "warning_addresses_description": "1 Adresse von Sympa oder einer offenen Liste leitet in {mail} nicht an diese Instanz weiter. Erstellen Sie sie auf der Seite „Listen“. Wenn die Seite „Listen“ meldet, dass die Adresse bereits existiert, korrigieren Sie sie in der Anwendung Mail. | {count} Adressen von Sympa oder offenen Listen leiten in {mail} nicht an diese Instanz weiter. Erstellen Sie sie auf der Seite „Listen“. Wenn die Seite „Listen“ meldet, dass eine Adresse bereits existiert, korrigieren Sie sie in der Anwendung Mail.",
     "mail_not_checked": "Eingehende E-Mails nicht geprüft",
     "mail_not_checked_description": "Die Adressen und die Relay-Regeln von {mail} können nicht gelesen werden."
   },
