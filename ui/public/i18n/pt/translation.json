@@ -80,6 +80,7 @@
     "remove_all_addresses_description": "{count} endereços de {mail} reencaminham para esta instância e serão removidos: {addresses}. As listas deixam de receber correio.",
     "addresses_removed": "Endereços de email removidos",
     "addresses_removed_description": "Foram removidos {count} endereços de {mail}.",
+    "addresses_left_description": "Alguns endereços de {mail}, o servidor de email anterior, podem ainda reencaminhar para esta instância. Remova-os na aplicação Mail antes de remover a instância.",
     "no_address_to_remove": "Nenhum endereço de {mail} reencaminha para esta instância. Pode remover a instância."
   },
   "common": {
@@ -149,7 +150,7 @@
     "warning_relay_rule_title": "O correio das listas não chega ao Sympa",
     "warning_relay_rule_description": "{mail} não tem nenhuma regra de reencaminhamento ativa para esta instância. Guarde novamente as definições para a reparar.",
     "warning_addresses_title": "Faltam endereços de email",
-    "warning_addresses_description": "1 endereço do Sympa ou de uma lista aberta não reencaminha para esta instância em {mail}. Crie-o na página Listas. | {count} endereços do Sympa ou de listas abertas não reencaminham para esta instância em {mail}. Crie-os na página Listas.",
+    "warning_addresses_description": "1 endereço do Sympa ou de uma lista aberta não reencaminha para esta instância em {mail}. Crie-o na página Listas. Se a página Listas indicar que o endereço já existe, corrija-o na aplicação Mail. | {count} endereços do Sympa ou de listas abertas não reencaminham para esta instância em {mail}. Crie-os na página Listas. Se a página Listas indicar que um endereço já existe, corrija-o na aplicação Mail.",
     "mail_not_checked": "Correio recebido não verificado",
     "mail_not_checked_description": "Não é possível ler os endereços e as regras de reencaminhamento de {mail}."
   },

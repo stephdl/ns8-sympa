@@ -120,6 +120,7 @@ export default {
     restartModuleCompleted() {
       this.loading.restartModule = false;
       this.$emit("hide");
+      this.$emit("restarted");
     },
     onModalHidden() {
       this.clearErrors();

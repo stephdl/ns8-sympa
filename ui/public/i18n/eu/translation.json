@@ -80,6 +80,7 @@
     "remove_all_addresses_description": "{mail}-ren {count} helbidek instantzia honetara birbidaltzen dute eta kendu egingo dira: {addresses}. Zerrendek ez dute posta gehiago jasoko.",
     "addresses_removed": "Helbide elektronikoak kenduta",
     "addresses_removed_description": "{count} helbide kendu dira {mail}-tik.",
+    "addresses_left_description": "Baliteke {mail} aurreko posta zerbitzariaren helbide batzuek oraindik instantzia honetara birbidaltzea. Kendu itzazu Mail aplikazioan instantzia kendu aurretik.",
     "no_address_to_remove": "Ez dago {mail}-ren helbiderik instantzia honetara birbidaltzen duenik. Instantzia kendu dezakezu."
   },
   "common": {
@@ -149,7 +150,7 @@
     "warning_relay_rule_title": "Zerrendetako posta ez da Sympara iristen",
     "warning_relay_rule_description": "{mail} zerbitzariak ez du birbidalketa-arau aktiborik instantzia honentzat. Gorde ezarpenak berriro konpontzeko.",
     "warning_addresses_title": "Helbide elektronikoak falta dira",
-    "warning_addresses_description": "Sympa-ren edo zerrenda ireki baten helbide 1ek ez du instantzia honetara birbidaltzen {mail} zerbitzarian. Sortu Zerrendak orrian. | Sympa-ren edo zerrenda irekien {count} helbidek ez dute instantzia honetara birbidaltzen {mail} zerbitzarian. Sortu Zerrendak orrian.",
+    "warning_addresses_description": "Sympa-ren edo zerrenda ireki baten helbide 1ek ez du instantzia honetara birbidaltzen {mail} zerbitzarian. Sortu Zerrendak orrian. Zerrendak orriak helbidea badagoela esaten badu, zuzendu Mail aplikazioan. | Sympa-ren edo zerrenda irekien {count} helbidek ez dute instantzia honetara birbidaltzen {mail} zerbitzarian. Sortu Zerrendak orrian. Zerrendak orriak helbide bat badagoela esaten badu, zuzendu Mail aplikazioan.",
     "mail_not_checked": "Sarrerako posta egiaztatu gabe",
     "mail_not_checked_description": "Ezin dira irakurri {mail} zerbitzariaren helbideak eta birbidalketa-arauak."
   },

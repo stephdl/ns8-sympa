@@ -66,7 +66,7 @@
     "warning_relay_rule_title": "O e-mail das listas não chega ao Sympa",
     "warning_relay_rule_description": "{mail} não tem nenhuma regra de retransmissão ativa para esta instância. Salve as configurações novamente para repará-la.",
     "warning_addresses_title": "Faltam endereços de e-mail",
-    "warning_addresses_description": "1 endereço do Sympa ou de uma lista aberta não encaminha para esta instância em {mail}. Crie-o na página Listas. | {count} endereços do Sympa ou de listas abertas não encaminham para esta instância em {mail}. Crie-os na página Listas.",
+    "warning_addresses_description": "1 endereço do Sympa ou de uma lista aberta não encaminha para esta instância em {mail}. Crie-o na página Listas. Se a página Listas indicar que o endereço já existe, corrija-o no aplicativo Mail. | {count} endereços do Sympa ou de listas abertas não encaminham para esta instância em {mail}. Crie-os na página Listas. Se a página Listas indicar que um endereço já existe, corrija-o no aplicativo Mail.",
     "mail_not_checked": "E-mail de entrada não verificado",
     "mail_not_checked_description": "Não é possível ler os endereços e as regras de retransmissão de {mail}."
   },
@@ -177,6 +177,7 @@
     "remove_all_addresses_description": "{count} endereços de {mail} encaminham para esta instância e serão removidos: {addresses}. As listas deixam de receber e-mails.",
     "addresses_removed": "Endereços de e-mail removidos",
     "addresses_removed_description": "{count} endereços foram removidos de {mail}.",
+    "addresses_left_description": "Alguns endereços de {mail}, o servidor de e-mail anterior, ainda podem encaminhar para esta instância. Remova-os no aplicativo Mail antes de remover a instância.",
     "no_address_to_remove": "Nenhum endereço de {mail} encaminha para esta instância. Você pode remover a instância."
   },
   "lists": {

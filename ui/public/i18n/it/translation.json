@@ -66,7 +66,7 @@
     "warning_relay_rule_title": "La posta delle liste non arriva a Sympa",
     "warning_relay_rule_description": "{mail} non ha una regola di inoltro attiva per questa istanza. Salva di nuovo le impostazioni per ripararla.",
     "warning_addresses_title": "Mancano indirizzi email",
-    "warning_addresses_description": "1 indirizzo di Sympa o di una lista aperta non inoltra a questa istanza in {mail}. Crealo nella pagina Liste. | {count} indirizzi di Sympa o di liste aperte non inoltrano a questa istanza in {mail}. Creali nella pagina Liste.",
+    "warning_addresses_description": "1 indirizzo di Sympa o di una lista aperta non inoltra a questa istanza in {mail}. Crealo nella pagina Liste. Se la pagina Liste indica che l'indirizzo esiste già, correggilo nell'applicazione Mail. | {count} indirizzi di Sympa o di liste aperte non inoltrano a questa istanza in {mail}. Creali nella pagina Liste. Se la pagina Liste indica che un indirizzo esiste già, correggilo nell'applicazione Mail.",
     "mail_not_checked": "Posta in arrivo non controllata",
     "mail_not_checked_description": "Impossibile leggere gli indirizzi e le regole di inoltro di {mail}."
   },
@@ -139,6 +139,7 @@
     "remove_all_addresses_description": "{count} indirizzi di {mail} inoltrano a questa istanza e saranno rimossi: {addresses}. Le liste non riceveranno più posta.",
     "addresses_removed": "Indirizzi email rimossi",
     "addresses_removed_description": "{count} indirizzi sono stati rimossi da {mail}.",
+    "addresses_left_description": "Alcuni indirizzi di {mail}, il server di posta precedente, potrebbero ancora inoltrare a questa istanza. Rimuovili nell'applicazione Mail prima di rimuovere l'istanza.",
     "no_address_to_remove": "Nessun indirizzo di {mail} inoltra a questa istanza. Puoi rimuovere l'istanza."
   },
   "error": {

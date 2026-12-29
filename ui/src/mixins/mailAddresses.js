@@ -67,6 +67,27 @@ export default {
         this.forwardsTo(state, local, inbound)
       );
     },
+    // Addresses that forward to this instance, in every domain of the mail
+    // server: a failed move leaves some in the previous list domain
+    async readOwnAddresses(mailModule, inbound) {
+      const { addresses } = await this.moduleTask(mailModule, "list-addresses");
+      return addresses
+        .filter(
+          (addr) =>
+            addr.atype === "domain" &&
+            this.forwardsTo(
+              {
+                destinations: { [addr.local.toLowerCase()]: addr.destinations },
+              },
+              addr.local,
+              inbound
+            )
+        )
+        .map((addr) => ({
+          local: addr.local.toLowerCase(),
+          domain: addr.domain.toLowerCase(),
+        }));
+    },
     // Declare the addresses: all of them, or none
     async declareAddresses(mailModule, domain, inbound, locals) {
       const state = await this.readMailState(mailModule, domain);
