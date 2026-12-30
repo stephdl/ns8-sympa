@@ -101,7 +101,6 @@ reutilizar una aplicación Mail con `MAIL_MODULE`, añada `-v SCENARIO:update` o
 
 ## Traducciones
 
-La interfaz está traducida al inglés, francés, italiano, alemán, español, portugués, portugués
-de Brasil y euskera, en `ui/public/i18n/<lang>/translation.json`. Este README y las páginas
-de `docs/` están traducidos al francés, español, italiano y alemán, en `README.<lang>.md` y
-`docs/<lang>/`.
+La interfaz está traducida al inglés, francés, italiano, alemán, español, portugués y euskera,
+en `ui/public/i18n/<lang>/translation.json`. Este README y las páginas de `docs/` están
+traducidos al francés, español, italiano y alemán, en `README.<lang>.md` y `docs/<lang>/`.

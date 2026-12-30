@@ -104,7 +104,6 @@ eine Mail-Anwendung mit `MAIL_MODULE` wiederzuverwenden, fügen Sie `-v SCENARIO
 ## Übersetzungen
 
 Die Benutzeroberfläche ist ins Englische, Französische, Italienische, Deutsche, Spanische,
-Portugiesische, brasilianische Portugiesisch und Baskische übersetzt, in
-`ui/public/i18n/<lang>/translation.json`. Diese README und die Seiten in `docs/` sind ins
-Französische, Spanische, Italienische und Deutsche übersetzt, in `README.<lang>.md` und
-`docs/<lang>/`.
+Portugiesische und Baskische übersetzt, in `ui/public/i18n/<lang>/translation.json`. Diese
+README und die Seiten in `docs/` sind ins Französische, Spanische, Italienische und Deutsche
+übersetzt, in `README.<lang>.md` und `docs/<lang>/`.
