@@ -1,5 +1,7 @@
 # User guide
 
+**English** · [Français](fr/user-guide.md) · [Español](es/user-guide.md) · [Italiano](it/user-guide.md) · [Deutsch](de/user-guide.md)
+
 This guide is for the people who use the mailing lists: the subscribers, and the owners and
 moderators who run a list. Your administrator gives you the address of the web interface, like
 `https://sympa.example.org/sympa`, and the address for mail commands, like

@@ -1,5 +1,7 @@
 # ns8-sympa
 
+**English** · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Deutsch](README.de.md)
+
 [Sympa](https://www.sympa.community/) mailing list manager for
 [NethServer 8](https://github.com/NethServer/ns8-core).
 Create discussion lists, newsletters and working groups on a mail domain of the cluster. Members
@@ -54,7 +56,7 @@ The web interface answers on `https://<host>/sympa`.
 - One mail domain per instance. Once the first list exists, the list domain and the mail server
   cannot change.
 - The mail addresses live in the Mail application. Only the Lists page of the module creates and
-  removes them, with the token of the logged administrator.
+  removes them, with the token of the logged-in administrator.
 - Removing the module does not remove its addresses. Remove them from Settings first.
 - Without the cluster smarthost, outgoing mail stays in the queue.
 - Saving the settings restarts the pod: mail waits in the Mail application queue for a moment.
@@ -90,3 +92,10 @@ under test. The CI runs `install` and `update`.
 `test-module.sh` passes no scenario: it runs `install`. To run `update`, or to reuse a Mail
 application with `MAIL_MODULE`, add `-v SCENARIO:update` or `-v MAIL_MODULE:mail1` to the `robot`
 command of the script.
+
+## Translations
+
+The UI is translated into English, French, Italian, German, Spanish, Portuguese, Brazilian
+Portuguese and Basque, in `ui/public/i18n/<lang>/translation.json`. This README and the pages
+of `docs/` are translated into French, Spanish, Italian and German, in `README.<lang>.md` and
+`docs/<lang>/`.
