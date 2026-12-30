@@ -1,5 +1,7 @@
 # Architecture
 
+**English** · [Français](fr/architecture.md) · [Español](es/architecture.md) · [Italiano](it/architecture.md) · [Deutsch](de/architecture.md)
+
 How ns8-sympa works inside. For the daily use of the module, see the
 [admin guide](admin-guide.md).
 

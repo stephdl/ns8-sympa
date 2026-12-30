@@ -1,5 +1,7 @@
 # Admin guide
 
+**English** · [Français](fr/admin-guide.md) · [Español](es/admin-guide.md) · [Italiano](it/admin-guide.md) · [Deutsch](de/admin-guide.md)
+
 This guide is for the NS8 administrator who runs the module. List owners and subscribers have
 their own [user guide](user-guide.md). How the module works inside is in
 [architecture](architecture.md).
@@ -10,7 +12,7 @@ The examples use the instance `sympa1`, the mail server `mail1` and the list dom
 ## Requirements
 
 - A Mail application instance in the cluster. It can run on another node.
-- The cluster smarthost, set in Settings > Smarthost of the cluster. Without it, outgoing mail
+- The cluster smarthost, set in Settings > Email notifications of the cluster. Without it, outgoing mail
   stays in the queue of the module.
 - Optional: a user domain, OpenLDAP or Active Directory, for the web login.
 
@@ -141,7 +143,7 @@ Each list, for example `mylist`, has 5 addresses:
 ### The Lists page manages them
 
 The module can read the addresses of the Mail application, but it cannot create or remove them:
-its `mailadm` role does not allow it. The Lists page does it with the token of the logged administrator, who needs the right to
+its `mailadm` role does not allow it. The Lists page does it with the token of the logged-in administrator, who needs the right to
 run `add-address` and `remove-address` on the mail server.
 
 - When the Sympa addresses are missing, a banner shows them with a **Create Sympa addresses**
@@ -284,7 +286,7 @@ Start with the Status page. Its **Sympa health** section warns about these probl
 | The user domain no longer exists | Restore the user domain, or choose another one in Settings. |
 | Outgoing mail is stuck | Read the reason in the warning, then check the smarthost settings of the cluster. |
 
-**Incoming mail not checked** is an information: the Mail application did not give its addresses
+**Incoming mail not checked** is only a notice: the Mail application did not give its addresses
 or its relay rules. Check that it runs, then reload the page.
 
 **Some values cannot be read** means that a service runs but does not give its data. If Sympa
